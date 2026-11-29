@@ -1,19 +1,26 @@
-# Backlog
+# Backlog e status de entrega
 
-| ID | História | Critérios de aceitação | Esforço | Responsável | Status |
-|---|---|---|---|---|---|
-| S1 | Catálogo e UX | 46 registros oficiais, busca sem acento, filtros, detalhes, navegação por hash e mobile-first | M | Equipe | Código e catálogo na main; executar/confirmar CI e QA responsivo |
-| S2 | Regras e persistência | cálculo validado no servidor, quatro notas, token hash, modelo B, lock, idempotência e Sheets | G | Equipe | Código Apps Script/HTML Service versionado; planilha real, propriedades e teste ponta a ponta pendentes |
-| S3 | Ranking e liberação | agregados públicos, mínimo 5, desempate, CI, Pages e QA mobile | G | Equipe | Código do ranking/workflow na main; CI atual, configuração Pages, publicação e QA pendentes |
-| S4 | Compatibilidade móvel Google | avaliação e ranking abrem corretamente no Chrome Android com múltiplas contas Google e no desktop | M | Equipe | PR #2 aberto; revisão e teste em dispositivos necessários antes do merge |
+Atualizado após a revisão técnica do código na branch `main`.
 
-## Próximas entregas
+| ID | Área | Resultado | Status |
+|---|---|---|---|
+| S1 | Catálogo e interface | Catálogo com 46 projetos (24 Mostra Nacional e 22 Mostra de Extensão), busca, filtros, detalhes e navegação | Código integrado; CI aprovado |
+| S2 | Regras de avaliação e backend | Quatro critérios ponderados (30%, 30%, 25%, 15%), validação de notas, token, modelo B, proteção contra duplicidade e ranking no código | Código versionado; execução ponta a ponta não homologada |
+| S3 | Ranking e publicação | Modalidades separadas, mínimo de cinco avaliações, desempate determinístico, build e publicação no GitHub Pages | CI e deploy aprovados |
+| S4 | Compatibilidade móvel | Correção de roteamento de conta Google e abertura em nova aba | PR #2 aguarda teste manual em Android e desktop |
 
-1. Executar e conferir catalog:check, typecheck, testes e build no GitHub Actions.
-2. Revisar e testar o PR #2; integrar somente após validação.
-3. Criar/configurar a planilha privada e implantar Apps Script conforme `docs/CONFIGURAR_GOOGLE.md`.
-4. Configurar `VITE_APPS_SCRIPT_URL`, GitHub Pages e confirmar a URL publicada.
-5. Testar recibo, leitura de volta, idempotência, concorrência e ranking com dados de teste, mantendo votação fechada.
-6. Fazer QA mobile, acessibilidade e revisão independente.
+## Encerramento desta etapa
 
-**Esforço:** P = pequeno, M = médio, G = grande. Responsável operacional é a equipe; não há prazos presumidos.
+- A revisão técnica do código e os testes automatizados disponíveis foram concluídos.
+- O workflow do GitHub Actions da versão integrada executou com sucesso: validação do catálogo, TypeScript, testes, build e deploy do Pages.
+- A PR #5 foi considerada redundante: a branch principal já contém a validação de datas, horários, modalidade, estrutura do catálogo e proveniência, além de verificações adicionais. A PR foi encerrada sem merge para evitar substituir a implementação mais completa.
+- A PR #2 permanece aberta porque depende de teste real no Chrome Android com múltiplas contas Google e de conferência no desktop. Não foi possível declarar essa compatibilidade homologada apenas por inspeção de código.
+- A integração de execução real com Google Sheets/Apps Script não faz parte do encerramento desta etapa, pois não há planilha de homologação disponível. Nenhuma planilha foi criada ou alterada e nenhum voto real foi enviado.
+
+## Itens que exigem ambiente externo
+
+1. Testar a abertura da avaliação e do ranking em Android e desktop; depois decidir sobre a PR #2.
+2. Se a equipe decidir ativar votação, configurar uma planilha de teste e implantar o Apps Script seguindo `docs/CONFIGURAR_GOOGLE.md`; manter a votação fechada até concluir os testes ponta a ponta.
+3. Fazer uma última conferência visual de acessibilidade e responsividade em dispositivos reais.
+
+**Conclusão:** a etapa de revisão técnica do código está encerrada. A aplicação foi compilada e publicada; isso não equivale à homologação operacional do fluxo de votação, que depende de serviços Google e testes em dispositivos.
