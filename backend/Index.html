@@ -51,6 +51,11 @@
       <button id="enviar" type="submit">Confirmar avaliação</button>
     </form>
     <p id="mensagem" role="status" aria-live="polite">Preencha o código e os quatro critérios para continuar.</p>
+    <div id="acoes-pos-avaliacao" class="hidden" aria-label="Próximas opções">
+      <p class="hint">O que deseja fazer agora?</p>
+      <a id="voltar-projetos" class="button" href="https://vitoria-az.github.io/Avaliador-de-projetos/#projetos/">Voltar aos projetos</a>
+      <a id="ir-ranking" class="button" href="#">Ver ranking</a>
+    </div>
   </section>
   <section id="tela-ranking" class="hidden">
     <h2>Ranking da participação</h2>
@@ -148,6 +153,12 @@ function enviarAvaliacao(event) {
     }
     mostrarMensagem('Avaliação registrada. Guarde este recibo: ' + resposta.recibo + (resposta.repetido ? ' (confirmação recuperada)' : ''), 'sucesso');
     document.getElementById('codigo').value = '';
+    const acoes = document.getElementById('acoes-pos-avaliacao');
+    const rankingUrl = new URL(window.location.href);
+    rankingUrl.searchParams.set('page', 'ranking');
+    rankingUrl.searchParams.delete('id');
+    document.getElementById('ir-ranking').href = rankingUrl.toString();
+    acoes.classList.remove('hidden');
     requisicaoPendente = null; assinaturaPendente = '';
   }).withFailureHandler((erro) => {
     botao.disabled = false; botao.textContent = 'Tentar novamente';
