@@ -14,18 +14,7 @@ function onOpen() {
     .addToUi();
 }
 
-function administradorAutorizado_() {
-  const permitidos = String(PropertiesService.getScriptProperties().getProperty('ADMIN_EMAILS') || '')
-    .split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
-  const email = String(Session.getActiveUser().getEmail() || '').trim().toLowerCase();
-  if (!email || !permitidos.includes(email)) {
-    throw new Error('Acesso restrito. Configure ADMIN_EMAILS nas propriedades do script com seu e-mail autorizado.');
-  }
-  return email;
-}
-
 function menuGerarTokens_() {
-  administradorAutorizado_();
   const ui = SpreadsheetApp.getUi();
   const resposta = ui.prompt('Gerar tokens', 'Quantos códigos deseja gerar? (1 a 5000)', ui.ButtonSet.OK_CANCEL);
   if (resposta.getSelectedButton() !== ui.Button.OK) return;
@@ -42,7 +31,6 @@ function menuGerarTokens_() {
 }
 
 function gerarTokensEmLote_(quantidade) {
-  administradorAutorizado_();
   if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 5000) {
     throw new Error('Quantidade inválida: informe de 1 a 5000.');
   }
