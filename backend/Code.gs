@@ -7,6 +7,58 @@ const CABECALHOS = {
 };
 const PESOS = [0.30, 0.30, 0.25, 0.15];
 
+// --- Administração de tokens (somente planilha / usuário autorizado) ---
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Universo IF Avalia')
+    .addItem('Gerar tokens em lote…', 'menuGerarTokens')
+    .addToUi();
+}
+
+function menuGerarTokens() {
+  const ui = SpreadsheetApp.getUi();
+  const resposta = ui.prompt('Gerar tokens', 'Quantos códigos deseja gerar? (1 a 5000)', ui.ButtonSet.OK_CANCEL);
+  if (resposta.getSelectedButton() !== ui.Button.OK) return;
+  const quantidade = Number(resposta.getResponseText());
+  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 5000) {
+    ui.alert('Informe um número inteiro entre 1 e 5000.');
+    return;
+  }
+  const tokens = gerarTokensEmLote_(quantidade);
+  const html = HtmlService.createTemplateFromFile('TokensAdmin');
+  html.tokensCsv = tokens.map((t, i) => 'Token ' + (i + 1) + ',' + t).join('\\n');
+  html.total = tokens.length;
+  ui.showModalDialog(html.evaluate().setWidth(640).setHeight(480), 'Tokens gerados — copie ou baixe agora');
+}
+
+function gerarTokensEmLote_(quantidade) {
+  if (!Number.isInteger(quantidade) || quantidade < 1 || quantidade > 5000) {
+    throw new Error('Quantidade inválida: informe de 1 a 5000.');
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    const sheet = planilha_().getSheetByName(ABAS.codigos);
+    if (!sheet) throw new Error('A aba Codigos não existe. Execute setupSheets() primeiro.');
+    const existentes = new Set(sheet.getDataRange().getValues().slice(1).map((r) => String(r[0])));
+    const novos = [];
+    const tokens = [];
+    while (tokens.length < quantidade) {
+      const token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
+      const hash = sha256_(token);
+      if (!existentes.has(hash)) {
+        existentes.add(hash);
+        tokens.push(token);
+        novos.push([hash, true, new Date(), 'lote']);
+      }
+    }
+    sheet.getRange(sheet.getLastRow() + 1, 1, novos.length, 4).setValues(novos);
+    SpreadsheetApp.flush();
+    return tokens;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function planilha_() {
   const id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
   if (!id) throw new Error('Propriedade SPREADSHEET_ID não configurada.');
