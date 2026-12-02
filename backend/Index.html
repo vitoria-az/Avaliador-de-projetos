@@ -10,13 +10,13 @@
     :root{font-family:Arial,sans-serif;color:#182744;background:#f4f6fa;font-synthesis:none}
     *{box-sizing:border-box}body{margin:0;min-width:320px}header,main,footer{max-width:880px;margin:auto;padding:20px}
     header{padding-top:28px;padding-bottom:12px}h1{font-size:clamp(26px,5vw,38px);margin:0 0 8px}h2{font-size:22px;margin:0 0 18px}
-    .sub,.hint,.muted{color:#68758c;line-height:1.6;font-size:13px}
+    .sub,.hint,.muted{color:#53627a;line-height:1.6;font-size:13px}
     .banner{background:#e9eef6;border-left:4px solid #6e8bb6;padding:13px 15px;border-radius:8px;font-size:13px;line-height:1.5}
     section{background:#fff;border:1px solid #e0e6ef;border-radius:16px;padding:22px;margin:14px 0;box-shadow:0 7px 24px #18274408}
     label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
     input[type=password],select{display:block;width:100%;min-height:46px;border:1px solid #cfd7e4;border-radius:9px;padding:10px 12px;font:inherit;background:#fff;color:#182744}
     fieldset{border:0;border-top:1px solid #e8edf3;padding:16px 0 8px;margin:0}legend{font-size:14px;font-weight:700;width:100%;padding-top:10px}
-    .weight{float:right;color:#74829a;font-size:12px}.choices{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+    .choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
     .choice{display:flex;align-items:center;gap:6px;border:1px solid #d5dce7;border-radius:9px;padding:9px 13px;cursor:pointer;min-height:44px}
     .choice:has(input:checked){background:#1d355f;color:white;border-color:#1d355f}
     input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #90add9;outline-offset:3px}
@@ -27,17 +27,60 @@
     .ranking-item{border-top:1px solid #e8edf3;padding:18px 0}.ranking-head{display:flex;justify-content:space-between;gap:12px;align-items:center}
     .ranking-item h3{font-size:16px;line-height:1.4;margin:7px 0}.badge{font-size:11px;font-weight:700;border-radius:30px;padding:7px 10px;background:#eaf0f7;color:#3d5474}
     .media{font-size:24px;font-weight:700;color:#1d355f;white-space:nowrap}.criterios{font-size:12px;line-height:1.8;color:#66748a}
-    .ranking-item a{color:#315988;font-size:13px}.hidden{display:none!important}footer{font-size:11px;color:#8590a1;padding-bottom:30px}
+    .ranking-item a{color:#244d7c;font-size:13px;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+    .hidden{display:none!important}footer{font-size:12px;color:#53627a;padding-bottom:30px}
+    .skip-link{position:fixed;left:12px;top:12px;z-index:10;transform:translateY(-180%);padding:12px 16px;background:#1c3158;color:#fff;border-radius:8px;font-weight:700}
+    .skip-link:focus{transform:translateY(0)}
+    button,.button,select,input[type=password]{min-height:48px}
+    .choice{justify-content:center;min-height:48px;margin:0;padding:8px;gap:8px}
+    .choice input{width:18px;height:18px;accent-color:#1d355f}
+    .score{align-items:center;gap:16px}
+    #previa{font-size:27px;color:#1d355f;font-variant-numeric:tabular-nums}
+    #lista-ranking{list-style:none;padding:0;margin:14px 0}
+    .ranking-item{background:#fff;border:1px solid #dce4ee;border-radius:13px;margin:12px 0;padding:17px;box-shadow:0 5px 18px #142b4d0a;animation:card-enter .32s ease both}
+    .ranking-item.top-1{border-color:#c5a34d;background:linear-gradient(115deg,#fffdf6,#fff)}
+    .ranking-item.top-2{border-color:#aab7c6}
+    .ranking-item.top-3{border-color:#c59b7b}
+    .ranking-head{align-items:center}
+    .badge{font-size:12px;background:#e7edf5;color:#1e385f}
+    .badge.top{background:#f5e9c6;color:#684e12}
+    .media{font-size:26px;font-variant-numeric:tabular-nums}
+    .media-label{font-size:11px;color:#53627a;margin-left:auto}
+    .media-track{height:9px;background:#e8edf4;border-radius:20px;overflow:hidden;margin:10px 0 6px}
+    .media-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6784ad,#1d355f);border-radius:20px;transition:width .5s ease}
+    .ranking-item.top-1 .media-track span{background:linear-gradient(90deg,#d7bd6e,#94701b)}
+    .ranking-item h3{font-size:17px;line-height:1.45;margin:10px 0 6px}
+    .ranking-item .sample{display:inline-flex;background:#eef2f7;border-radius:8px;padding:6px 9px;font-size:12px;color:#334967}
+    .ranking-item .criterios{font-size:12px;line-height:1.8;color:#455671;margin:12px 0}
+    #resumo-ranking{font-weight:700;color:#334967}
+    #atualizacao{margin-top:10px}
+    button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #315e9b;outline-offset:3px}
+    @keyframes card-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:520px){
+      header,main,footer{padding-left:14px;padding-right:14px}
+      section{padding:17px}
+      .ranking-head{align-items:flex-start;flex-direction:row}
+      .choices{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+      .choice{padding:7px 3px;gap:4px;min-width:0}
+      .ranking-item{padding:14px}
+      .media-label{display:block}
+      .button{width:100%;margin:4px 0}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    }
+    @media(max-width:360px){.choice{flex-direction:column;min-height:56px;font-size:12px}}
     @media(max-width:520px){header,main,footer{padding-left:14px;padding-right:14px}section{padding:17px}.ranking-head{align-items:flex-start;flex-direction:column}}
   </style>
 </head>
 <body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
 <header>
   <h1>Universo IF Avalia</h1>
   <p class="sub">Participação popular educativa · IFMA 2026.2</p>
   <div class="banner">Protótipo de atividade acadêmica. Não é votação, julgamento, nota científica ou ranking oficial do Universo IF. Não é necessário criar conta ou fazer login.</div>
 </header>
-<main>
+<main id="conteudo" tabindex="-1">
   <section id="tela-avaliar" class="hidden">
     <h2>Avaliar apresentação</h2>
     <p id="projeto-titulo" class="sub">Carregando projeto...</p>
@@ -47,7 +90,7 @@
       <input id="codigo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" minlength="32" maxlength="128" required>
       <p class="hint">O código é um token de participação emitido pela organização, não uma conta pessoal. Um mesmo código pode avaliar vários projetos, mas não repetir o mesmo projeto.</p>
       <div id="criterios"></div>
-      <div class="score"><span>Prévia da nota ponderada</span><strong id="previa">--</strong></div>
+      <div class="score"><span>Prévia da média aritmética<br><small>As quatro notas têm o mesmo peso.</small></span><strong id="previa" role="status" aria-live="polite" aria-atomic="true">--</strong></div>
       <button id="enviar" type="submit">Confirmar avaliação</button>
     </form>
     <p id="mensagem" role="status" aria-live="polite">Preencha o código e os quatro critérios para continuar.</p>
@@ -59,11 +102,12 @@
   </section>
   <section id="tela-ranking" class="hidden">
     <h2>Ranking da participação</h2>
-    <p class="hint">As modalidades são classificadas separadamente pela média das notas ponderadas válidas. Projetos com menos de cinco avaliações ficam aguardando amostra mínima. Empates: título em ordem alfabética (pt-BR) e, persistindo, ID.</p>
+    <p class="hint">Cada modalidade aparece separadamente. A classificação usa a média aritmética das quatro notas de cada avaliação. Projetos com menos de cinco avaliações válidas continuam visíveis, mas ainda não recebem posição.</p>
     <label for="modalidade">Modalidade</label>
     <select id="modalidade"><option>Mostra Nacional</option><option>Mostra de Extensão</option></select>
-    <p class="muted" id="atualizacao">Carregando agregados...</p>
-    <div id="lista-ranking"></div>
+    <p class="muted" id="resumo-ranking" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p class="muted" id="atualizacao" role="status" aria-live="polite">Carregando resultados...</p>
+    <ol id="lista-ranking" aria-label="Classificação dos projetos" aria-live="polite" aria-busy="true"></ol>
   </section>
 </main>
 <footer>Os resultados são indicativos e não representam premiação nem avaliação científica oficial.</footer>
@@ -72,7 +116,6 @@ const PAGINA = <?!= jsonSeguro_(paginaInicial) ?>;
 const PROJETO_ID = <?!= jsonSeguro_(projetoInicial) ?>;
 const PAGINA_PROJETOS = 'https://vitoria-az.github.io/Avaliador-de-projetos/#projetos/';
 const CRITERIOS = ['Criatividade e inovação','Clareza da apresentação','Relevância e impacto','Demonstração e resultados'];
-const PESOS = [0.30,0.30,0.25,0.15];
 let requisicaoPendente = null;
 let assinaturaPendente = '';
 
@@ -80,17 +123,16 @@ function mostrarMensagem(texto, tipo) {
   const el = document.getElementById('mensagem');
   el.textContent = texto;
   el.className = tipo || '';
+  el.setAttribute('role', tipo === 'erro' ? 'alert' : 'status');
+  el.setAttribute('aria-live', tipo === 'erro' ? 'assertive' : 'polite');
 }
 function desenharCriterios() {
   const raiz = document.getElementById('criterios');
   CRITERIOS.forEach((criterio, i) => {
     const field = document.createElement('fieldset');
+    field.className = 'rating-field';
     const legend = document.createElement('legend');
     legend.textContent = criterio;
-    const peso = document.createElement('span');
-    peso.className = 'weight';
-    peso.textContent = Math.round(PESOS[i] * 100) + '%';
-    legend.appendChild(peso);
     field.appendChild(legend);
     const choices = document.createElement('div');
     choices.className = 'choices';
@@ -99,13 +141,15 @@ function desenharCriterios() {
       label.className = 'choice';
       const radio = document.createElement('input');
       radio.type = 'radio'; radio.name = 'c' + i; radio.value = String(n); radio.required = true;
+      radio.setAttribute('aria-describedby', 'escala-notas-' + i);
       radio.addEventListener('change', atualizarPrevia);
       const texto = document.createElement('span'); texto.textContent = String(n);
       label.append(radio, texto); choices.appendChild(label);
     });
     field.appendChild(choices);
     const hint = document.createElement('p'); hint.className = 'hint';
-    hint.textContent = '1 Muito ruim · 2 Ruim · 3 Regular · 4 Bom · 5 Excelente';
+    hint.id = 'escala-notas-' + i;
+    hint.textContent = 'Escala de 1 (Muito ruim) a 5 (Excelente).';
     field.appendChild(hint); raiz.appendChild(field);
   });
 }
@@ -118,7 +162,7 @@ function notasAtuais() {
 function atualizarPrevia() {
   const notas = notasAtuais();
   const valor = notas.every((n) => Number.isInteger(n) && n >= 1 && n <= 5)
-    ? notas.reduce((soma, n, i) => soma + n * PESOS[i], 0)
+    ? notas.reduce((soma, n) => soma + n, 0) / notas.length
     : null;
   document.getElementById('previa').textContent = valor === null ? '--' : valor.toFixed(2).replace('.', ',');
 }
@@ -145,9 +189,11 @@ function enviarAvaliacao(event) {
   }
   const botao = document.getElementById('enviar');
   botao.disabled = true; botao.textContent = 'Enviando...';
+  document.getElementById('formulario').setAttribute('aria-busy', 'true');
   mostrarMensagem('Aguardando confirmação do servidor. Não feche esta tela.', '');
   google.script.run.withSuccessHandler((resposta) => {
     botao.disabled = false; botao.textContent = 'Confirmar avaliação';
+    document.getElementById('formulario').setAttribute('aria-busy', 'false');
     if (!resposta || !resposta.ok || !resposta.recibo) {
       mostrarMensagem('O servidor não confirmou a gravação. Nenhum sucesso foi presumido.', 'erro'); return;
     }
@@ -162,6 +208,7 @@ function enviarAvaliacao(event) {
     requisicaoPendente = null; assinaturaPendente = '';
   }).withFailureHandler((erro) => {
     botao.disabled = false; botao.textContent = 'Tentar novamente';
+    document.getElementById('formulario').setAttribute('aria-busy', 'false');
     mostrarMensagem((erro && erro.message ? erro.message : 'Não foi possível confirmar com o servidor.') + ' A mesma solicitação será reutilizada na retentativa.', 'erro');
   }).submitVote({id_requisicao:requisicaoPendente,codigo:token,id_projeto:PROJETO_ID,notas:notas});
 }
@@ -171,46 +218,98 @@ function criarUuidSeguro() {
   const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
   return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
 }
+function formatarNota(valor) {
+  return Number(valor).toFixed(2).replace('.', ',');
+}
 function atualizarRanking() {
   const lista = document.getElementById('lista-ranking');
   const modalidade = document.getElementById('modalidade').value;
-  lista.textContent = 'Carregando...';
+  const resumo = document.getElementById('resumo-ranking');
+  lista.setAttribute('aria-busy', 'true');
+  lista.textContent = 'Carregando classificação...';
   google.script.run.withSuccessHandler((resposta) => {
     lista.textContent = '';
+    lista.setAttribute('aria-busy', 'false');
     const itens = (resposta.dados || []).filter((p) => p.modalidade === modalidade);
-    itens.sort((a,b) => {
-      const ea = a.quantidade >= resposta.minimo, eb = b.quantidade >= resposta.minimo;
-      if (ea !== eb) return ea ? -1 : 1;
-      if (ea && a.media_final !== b.media_final) return (b.media_final || 0) - (a.media_final || 0);
+    itens.sort((a, b) => {
+      const elegivelA = a.quantidade >= resposta.minimo;
+      const elegivelB = b.quantidade >= resposta.minimo;
+      if (elegivelA !== elegivelB) return elegivelA ? -1 : 1;
+      const diferenca = (b.media_final ?? -1) - (a.media_final ?? -1);
+      if (Math.abs(diferenca) > 1e-9) return diferenca;
       return a.titulo.localeCompare(b.titulo, 'pt-BR') || a.id_projeto.localeCompare(b.id_projeto);
     });
+    const elegiveis = itens.filter((p) => p.quantidade >= resposta.minimo).length;
+    resumo.textContent = elegiveis + ' de ' + itens.length + ' projetos já atingiram a amostra mínima de ' + resposta.minimo + ' avaliações.';
     let posicao = 0;
-    itens.forEach((p) => {
+    itens.forEach((p, index) => {
       const elegivel = p.quantidade >= resposta.minimo;
-      const card = document.createElement('article'); card.className = 'ranking-item';
-      const cabecalho = document.createElement('div'); cabecalho.className = 'ranking-head';
-      const badge = document.createElement('span'); badge.className = 'badge';
-      badge.textContent = elegivel ? '#' + (++posicao) : 'Aguardando amostra mínima';
-      const media = document.createElement('strong'); media.className = 'media';
-      media.textContent = elegivel ? Number(p.media_final).toFixed(2).replace('.', ',') : '--';
-      cabecalho.append(badge, media); card.appendChild(cabecalho);
-      const titulo = document.createElement('h3'); titulo.textContent = p.titulo; card.appendChild(titulo);
-      const quantidade = document.createElement('p'); quantidade.className = 'muted';
-      quantidade.textContent = p.quantidade + ' avaliações válidas'; card.appendChild(quantidade);
-      const criterios = document.createElement('p'); criterios.className = 'criterios';
-      const nomes = ['Criatividade','Clareza','Relevância','Demonstração'];
-      criterios.textContent = nomes.map((nome,i) => nome + ': ' + (p.medias_criterios[i] == null ? '—' : Number(p.medias_criterios[i]).toFixed(2).replace('.', ','))).join(' · ');
+      const notaDisponivel = p.media_final !== null && p.media_final !== undefined;
+      const card = document.createElement('li');
+      card.className = 'ranking-item';
+      card.style.animationDelay = Math.min(index * 25, 250) + 'ms';
+      const cabecalho = document.createElement('div');
+      cabecalho.className = 'ranking-head';
+      const badge = document.createElement('span');
+      badge.className = 'badge';
+      const lugar = elegivel ? ++posicao : null;
+      badge.textContent = elegivel ? lugar + 'º lugar' : 'Aguardando amostra mínima';
+      if (lugar && lugar <= 3) {
+        card.classList.add('top-' + lugar);
+        if (lugar === 1) badge.classList.add('top');
+      }
+      const media = document.createElement('strong');
+      media.className = 'media';
+      media.textContent = notaDisponivel ? formatarNota(p.media_final) + ' / 5' : '--';
+      const mediaLabel = document.createElement('span');
+      mediaLabel.className = 'media-label';
+      mediaLabel.textContent = elegivel ? 'Média final' : notaDisponivel ? 'Média provisória' : 'Sem avaliações';
+      cabecalho.append(badge, media, mediaLabel);
+      card.appendChild(cabecalho);
+      const titulo = document.createElement('h3');
+      titulo.textContent = p.titulo;
+      card.appendChild(titulo);
+      const quantidade = document.createElement('p');
+      quantidade.className = 'sample';
+      quantidade.textContent = p.quantidade + ' de ' + resposta.minimo + ' avaliações mínimas';
+      card.appendChild(quantidade);
+      const trilha = document.createElement('div');
+      trilha.className = 'media-track';
+      trilha.setAttribute('role', 'progressbar');
+      trilha.setAttribute('aria-label', 'Média aritmética de ' + p.titulo);
+      trilha.setAttribute('aria-valuemin', '0');
+      trilha.setAttribute('aria-valuemax', '5');
+      trilha.setAttribute('aria-valuenow', notaDisponivel ? String(Number(p.media_final)) : '0');
+      trilha.setAttribute('aria-valuetext', notaDisponivel ? formatarNota(p.media_final) + ' de 5' : 'Sem avaliações');
+      const preenchimento = document.createElement('span');
+      preenchimento.style.width = notaDisponivel ? Math.max(0, Math.min(100, Number(p.media_final) / 5 * 100)) + '%' : '0%';
+      trilha.appendChild(preenchimento);
+      card.appendChild(trilha);
+      const criterios = document.createElement('p');
+      criterios.className = 'criterios';
+      const nomes = ['Criatividade', 'Clareza', 'Relevância', 'Demonstração'];
+      criterios.textContent = nomes.map((nome, i) => nome + ': ' + (p.medias_criterios[i] == null ? '—' : formatarNota(p.medias_criterios[i]))).join(' · ');
       card.appendChild(criterios);
-      const atualizado = document.createElement('p'); atualizado.className = 'muted';
-      atualizado.textContent = p.atualizado_em ? 'Atualizado em ' + new Date(p.atualizado_em).toLocaleString('pt-BR') : 'Sem avaliações';
+      const atualizado = document.createElement('p');
+      atualizado.className = 'muted';
+      atualizado.textContent = p.atualizado_em ? 'Última avaliação: ' + new Date(p.atualizado_em).toLocaleString('pt-BR') : 'Ainda não recebeu avaliações.';
       card.appendChild(atualizado);
-      const link = document.createElement('a'); link.href = PAGINA_PROJETOS + encodeURIComponent(p.id); link.textContent = 'Ver detalhes do projeto'; card.appendChild(link);
+      const link = document.createElement('a');
+      link.href = PAGINA_PROJETOS + encodeURIComponent(p.id_projeto);
+      link.textContent = 'Ver detalhes do projeto';
+      card.appendChild(link);
       lista.appendChild(card);
     });
-    document.getElementById('atualizacao').textContent = 'Dados agregados atualizados em ' + new Date(resposta.atualizado_em).toLocaleString('pt-BR') + ' · amostra mínima: ' + resposta.minimo + '.';
+    document.getElementById('atualizacao').textContent = 'Dados atualizados em ' + new Date(resposta.atualizado_em).toLocaleString('pt-BR') + '. A média considera as quatro notas com o mesmo peso.';
   }).withFailureHandler((e) => {
-    lista.textContent = e.message || 'Não foi possível carregar o ranking.';
-    document.getElementById('atualizacao').textContent = 'Falha ao atualizar.';
+    lista.setAttribute('aria-busy', 'false');
+    lista.textContent = '';
+    resumo.textContent = '';
+    const erro = document.createElement('li');
+    erro.className = 'empty erro';
+    erro.textContent = e.message || 'Não foi possível carregar o ranking.';
+    lista.appendChild(erro);
+    document.getElementById('atualizacao').textContent = 'Falha ao atualizar o ranking.';
   }).getPublicRanking();
 }
 if (PAGINA === 'ranking') {
