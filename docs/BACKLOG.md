@@ -5,9 +5,13 @@ Atualizado após a revisão técnica do código na branch `main`.
 | ID | Área | Resultado | Status |
 |---|---|---|---|
 | S1 | Catálogo e interface | Catálogo com 46 projetos (24 Mostra Nacional e 22 Mostra de Extensão), busca, filtros, detalhes e navegação | Código integrado; CI aprovado |
-| S2 | Regras de avaliação e backend | Quatro critérios ponderados (30%, 30%, 25%, 15%), validação de notas, token, modelo B, proteção contra duplicidade e ranking no código | Código versionado; execução ponta a ponta não homologada |
+| S2 | Regras de avaliação e backend | Quatro critérios com pesos iguais e média aritmética, validação de notas, token, modelo B, proteção contra duplicidade e ranking no código | Código versionado; execução ponta a ponta não homologada |
 | S3 | Ranking e publicação | Modalidades separadas, mínimo de cinco avaliações, desempate determinístico, build e publicação no GitHub Pages | CI e deploy aprovados |
 | S4 | Compatibilidade móvel | Correção de roteamento de conta Google e abertura em nova aba | PR #2 aguarda teste manual em Android e desktop |
+
+## Melhorias em branch separada
+
+A branch `feat/acessibilidade-media-aritmetica-ranking` contém melhorias de acessibilidade, responsividade, animações com suporte a movimento reduzido, ranking com posição/amostra/média e a regra de média aritmética no frontend e no Apps Script. A integração depende de CI aprovado e validação manual no Apps Script/Sheets.
 
 ## Encerramento desta etapa
 

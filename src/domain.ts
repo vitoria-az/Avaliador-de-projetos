@@ -1,6 +1,5 @@
 import type { Projeto, AvaliacaoPublica, Modalidade } from './types';
 
-export const PESOS = [0.30, 0.30, 0.25, 0.15] as const;
 export const CRITERIOS = [
   'Criatividade e inovação',
   'Clareza da apresentação',
@@ -50,9 +49,8 @@ export function calcularNota(notas: number[]): number {
     throw new Error('Informe quatro notas inteiras entre 1 e 5.');
   }
 
-  return Math.round(
-    notas.reduce((soma, nota, i) => soma + nota * PESOS[i], 0) * 100
-  ) / 100;
+  const soma = notas.reduce((total, nota) => total + nota, 0);
+  return Math.round((soma / notas.length) * 100) / 100;
 }
 
 export function normalizarBusca(texto: string): string {

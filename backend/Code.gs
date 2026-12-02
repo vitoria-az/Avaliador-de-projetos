@@ -5,7 +5,6 @@ const CABECALHOS = {
   Avaliacoes: ['id_requisicao', 'recibo', 'hash_codigo', 'id_projeto', 'c1', 'c2', 'c3', 'c4', 'nota_final', 'timestamp', 'estado'],
   Configuracao: ['chave', 'valor']
 };
-const PESOS = [0.30, 0.30, 0.25, 0.15];
 
 function planilha_() {
   const id = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
@@ -139,6 +138,43 @@ function limitarTaxa_(hash) {
   cache.put(chave, String(tentativas + 1), 600);
 }
 
+
+function calcularNotaAritmetica_(notas) {
+  if (!Array.isArray(notas) || notas.length !== 4 ||
+      notas.some((nota) => !Number.isInteger(Number(nota)) || Number(nota) < 1 || Number(nota) > 5)) {
+    throw new Error('Informe quatro notas inteiras entre 1 e 5.');
+  }
+  const soma = notas.reduce((total, nota) => total + Number(nota), 0);
+  return Math.round((soma / notas.length) * 100) / 100;
+}
+
+// Execute manualmente uma vez, após atualizar o Apps Script, para migrar
+// a coluna nota_final de avaliações antigas usando as quatro notas originais.
+function recalcularNotasHistoricas() {
+  const sheet = planilha_().getSheetByName(ABAS.avaliacoes);
+  const ultimaLinha = sheet.getLastRow();
+  if (ultimaLinha < 2) return 'Nenhuma avaliação registrada para atualizar.';
+
+  const dados = sheet.getRange(2, 1, ultimaLinha - 1, CABECALHOS.Avaliacoes.length).getValues();
+  let atualizadas = 0;
+  let ignoradas = 0;
+  const valores = dados.map((row) => {
+    if (String(row[10]) !== 'VALIDO') return [row[8]];
+    const notas = row.slice(4, 8).map(Number);
+    if (notas.length !== 4 || notas.some((nota) => !Number.isInteger(nota) || nota < 1 || nota > 5)) {
+      ignoradas += 1;
+      return [row[8]];
+    }
+    atualizadas += 1;
+    return [calcularNotaAritmetica_(notas)];
+  });
+
+  sheet.getRange(2, 9, valores.length, 1).setValues(valores);
+  SpreadsheetApp.flush();
+  CacheService.getScriptCache().remove('ranking_publico_media_v2');
+  return atualizadas + ' notas atualizadas; ' + ignoradas + ' registros válidos ignorados por dados incompletos.';
+}
+
 function submitVote(payload) {
   const p = payload || {};
   const requestId = String(p.id_requisicao || '');
@@ -184,11 +220,11 @@ function submitVote(payload) {
     if (!codigoAtivo) throw new Error('Código não autorizado ou desabilitado.');
     const duplicado = votos.some((row) => String(row[2]) === hash && String(row[3]) === projetoId);
     if (duplicado) throw new Error('Este código já avaliou este projeto.');
-    const notaFinal = Math.round(notas.reduce((soma, n, i) => soma + n * PESOS[i], 0) * 100) / 100;
+    const notaFinal = calcularNotaAritmetica_(notas);
     const recibo = 'UIA-' + Utilities.getUuid().replace(/-/g, '').slice(0, 16).toUpperCase();
     sheetAvaliacoes.appendRow([requestId, recibo, hash, projetoId, notas[0], notas[1], notas[2], notas[3], notaFinal, new Date(), 'VALIDO']);
     SpreadsheetApp.flush();
-    CacheService.getScriptCache().remove('ranking_publico_v1');
+    CacheService.getScriptCache().remove('ranking_publico_media_v2');
     return { ok: true, recibo: recibo, repetido: false, nota_final: notaFinal };
   } finally {
     lock.releaseLock();
@@ -197,7 +233,7 @@ function submitVote(payload) {
 
 function getPublicRanking() {
   const cache = CacheService.getScriptCache();
-  const salvo = cache.get('ranking_publico_v1');
+  const salvo = cache.get('ranking_publico_media_v2');
   if (salvo) return JSON.parse(salvo);
   const ss = planilha_();
   const config = configuracao_();
@@ -206,12 +242,16 @@ function getPublicRanking() {
   const votos = ss.getSheetByName(ABAS.avaliacoes).getDataRange().getValues().slice(1).filter((row) => row[10] === 'VALIDO');
   const agregados = {};
   votos.forEach((row) => {
+    const notas = row.slice(4, 8).map(Number);
+    // Recalcula pelas quatro respostas para que registros antigos, gravados
+    // com pesos, também passem a aparecer corretamente no ranking aritmético.
+    if (notas.length !== 4 || notas.some((nota) => !Number.isInteger(nota) || nota < 1 || nota > 5)) return;
     const id = String(row[3]);
     if (!agregados[id]) agregados[id] = { quantidade: 0, soma: 0, criterios: [0, 0, 0, 0], atualizado: null };
     const item = agregados[id];
     item.quantidade += 1;
-    item.soma += Number(row[8]);
-    for (let i = 0; i < 4; i += 1) item.criterios[i] += Number(row[4 + i]);
+    item.soma += calcularNotaAritmetica_(notas);
+    for (let i = 0; i < 4; i += 1) item.criterios[i] += notas[i];
     const timestamp = new Date(row[9]);
     if (!item.atualizado || timestamp > item.atualizado) item.atualizado = timestamp;
   });
@@ -227,6 +267,6 @@ function getPublicRanking() {
     };
   });
   const resposta = { atualizado_em: new Date().toISOString(), minimo: minimo, dados: dados };
-  cache.put('ranking_publico_v1', JSON.stringify(resposta), 30);
+  cache.put('ranking_publico_media_v2', JSON.stringify(resposta), 30);
   return resposta;
 }
