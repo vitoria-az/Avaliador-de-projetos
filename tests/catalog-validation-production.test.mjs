@@ -48,8 +48,13 @@ test('rejeita fonte malformada e página não positiva', () => {
   }
 });
 
-test('nota ponderada rejeita entrada que não seja vetor', () => {
-  for (const notas of [null, '1234', {}, [1, 2, 3]]) {
+test('média aritmética divide igualmente as quatro notas', () => {
+  assert.equal(calcularNota([4, 5, 4, 3]), 4);
+  assert.equal(calcularNota([1, 2, 3, 4]), 2.5);
+});
+
+test('média aritmética rejeita entradas inválidas', () => {
+  for (const notas of [null, '1234', {}, [1, 2, 3], [1, 2, 3, 6], [1, 2.5, 3, 4]]) {
     assert.throws(() => calcularNota(notas));
   }
 });
