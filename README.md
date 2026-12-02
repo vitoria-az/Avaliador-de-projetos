@@ -29,11 +29,20 @@ O workflow atualmente cria um lockfile temporário no runner para executar `npm 
 
 - Catálogo de 46 projetos, com busca que ignora acentos e filtros por modalidade, área temática e dia.
 - Detalhes navegáveis por hash e botão “Avaliar este projeto”.
-- Escala de 1 a 5 em quatro critérios: criatividade e inovação (30%), clareza (30%), relevância e impacto (25%), demonstração e resultados (15%).
-- Nota ponderada: `0,30*C1 + 0,30*C2 + 0,25*C3 + 0,15*C4`.
+- Escala de 1 a 5 em quatro critérios com o mesmo peso: criatividade e inovação, clareza da apresentação, relevância e impacto, demonstração e resultados.
+- Nota por avaliação: `(C1 + C2 + C3 + C4) / 4` (média aritmética).
 - Sem login de visitante. O código de participação é um token ao portador, emitido pela organização, e não uma conta ou comprovação de identidade.
 - Modelo B: o mesmo código pode avaliar projetos diferentes, mas apenas uma vez cada projeto.
-- O ranking separa as modalidades, calcula a média das notas ponderadas, exige amostra mínima de cinco avaliações e desempata pelo título em ordem alfabética pt-BR e, persistindo, pelo ID.
+- O ranking separa as modalidades, calcula a média aritmética das notas finais, exige amostra mínima de cinco avaliações e desempata pelo título em ordem alfabética pt-BR e, persistindo, pelo ID.
+
+## Acessibilidade e experiência
+
+- Link para pular ao conteúdo principal, foco visível e foco levado ao título da seção após a navegação.
+- Rótulos explícitos nos filtros e grupos de notas identificados para leitores de tela.
+- Mensagens dinâmicas anunciadas e áreas de toque maiores.
+- Layout adaptado a telas pequenas e navegação móvel.
+- Animações discretas de entrada, desativadas quando o dispositivo solicita movimento reduzido (`prefers-reduced-motion`).
+- Ranking com posição em texto, média, quantidade de avaliações e barra de média com valor acessível.
 
 ## Arquitetura
 
@@ -43,13 +52,17 @@ O workflow atualmente cria um lockfile temporário no runner para executar `npm 
 - `.github/workflows/pages.yml`: CI e publicação Pages após push na `main`, conforme configuração do repositório.
 - `docs/`: auditoria, backlog, configuração Google, testes/QA e gates.
 
+## Compatibilidade de notas antigas
+
+Depois de atualizar o Apps Script, o proprietário pode executar `recalcularNotasHistoricas()` para recalcular a coluna `nota_final` das avaliações válidas antigas a partir das quatro notas originais. O ranking também recalcula a média a partir dessas quatro notas, evitando que avaliações históricas continuem sendo exibidas com os pesos anteriores.
+
 ## Configurar Google
 
 Siga [docs/CONFIGURAR_GOOGLE.md](docs/CONFIGURAR_GOOGLE.md). A planilha deve permanecer privada; somente agregados são exibidos publicamente. Não coloque tokens, hashes de produção, IDs de planilha ou credenciais no GitHub.
 
 ## Publicação e liberação
 
-A implementação principal já está na `main`; não é necessário reabrir o PR #1. A equipe ainda precisa executar/confirmar CI, revisar e testar o PR #2, configurar GitHub Pages → Source: GitHub Actions, criar a planilha privada e implantar o Apps Script conforme os documentos de configuração e QA.
+A implementação principal já está na `main`. As melhorias de média aritmética, acessibilidade e ranking estão em branch separada e ainda precisam passar pelo CI e pela atualização/teste do Apps Script antes da integração. A equipe ainda precisa executar/confirmar CI, revisar e testar o PR #2, configurar GitHub Pages → Source: GitHub Actions, criar a planilha privada e implantar o Apps Script conforme os documentos de configuração e QA.
 
 Não habilite acesso anônimo do Apps Script sem confirmar que a conta e a política institucional permitem. Mantenha `votacao_aberta = FALSE` até concluir os testes ponta a ponta e a homologação.
 
