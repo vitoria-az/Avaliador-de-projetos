@@ -10,7 +10,7 @@ const indexHtml = readFileSync(new URL('../backend/Index.html', import.meta.url)
 
 function calcularNota(notas) {
   if (!Array.isArray(notas) || notas.length !== 4 || notas.some((n) => !Number.isInteger(n) || n < 1 || n > 5)) throw new Error('invalid');
-  return Math.round(notas.reduce((soma, n, i) => soma + n * [0.30, 0.30, 0.25, 0.15][i], 0) * 100) / 100;
+  return Math.round((notas.reduce((soma, n) => soma + n, 0) / notas.length) * 100) / 100;
 }
 function normalizar(texto) {
   return texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR').trim();
@@ -38,7 +38,8 @@ function simularVoto() {
   };
 }
 
-test('nota ponderada [4,5,4,3] é 4,15', () => assert.equal(calcularNota([4, 5, 4, 3]), 4.15));
+test('média aritmética [4,5,4,3] é 4,00', () => assert.equal(calcularNota([4, 5, 4, 3]), 4));
+test('os quatro critérios contribuem igualmente', () => assert.equal(calcularNota([1, 2, 3, 4]), 2.5));
 test('notas ausentes, decimais e fora da faixa são rejeitadas', () => {
   for (const notas of [[4, 5, 4], [4, 5, 4, 2.5], [0, 5, 4, 3], [4, 5, 4, 6], null]) assert.throws(() => calcularNota(notas));
 });
@@ -116,7 +117,26 @@ test('Apps Script implementa lock, hash, idempotência e agregação', () => {
   assert.match(codeGs, /id_requisicao/);
   assert.match(codeGs, /CacheService/);
   assert.match(codeGs, /getPublicRanking/);
+  assert.match(codeGs, /calcularNotaAritmetica_/);
+  assert.match(codeGs, /ranking_publico_media_v2/);
+  assert.doesNotMatch(codeGs, /PESOS/);
   assert.doesNotMatch(codeGs, /Logger\.log|console\.log/);
+});
+test('HTML Service usa média aritmética e recursos de acessibilidade', () => {
+  assert.doesNotMatch(indexHtml, /PESOS|ponderada/);
+  assert.match(indexHtml, /notas\.reduce\(\(soma, n\) => soma \+ n, 0\) \/ notas\.length/);
+  assert.match(indexHtml, /aria-describedby/);
+  assert.match(indexHtml, /prefers-reduced-motion/);
+  assert.match(indexHtml, /aria-label="Classificação dos projetos"/);
+});
+test('interface React oferece navegação acessível, foco e movimento reduzido', () => {
+  const mainTsx = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8');
+  const styleCss = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8');
+  assert.match(mainTsx, /Pular para o conteúdo principal/);
+  assert.match(mainTsx, /aria-live="polite"/);
+  assert.match(mainTsx, /tabIndex=\{-1\}/);
+  assert.match(styleCss, /prefers-reduced-motion/);
+  assert.match(styleCss, /:focus-visible/);
 });
 test('HTML Service usa google.script.run e não usa no-cors ou LocalStorage', () => {
   assert.match(indexHtml, /google\.script\.run/);
