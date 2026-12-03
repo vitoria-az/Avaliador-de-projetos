@@ -54,7 +54,7 @@ O workflow atualmente cria um lockfile temporário no runner para executar `npm 
 
 ## Compatibilidade de notas antigas
 
-Depois de atualizar o Apps Script, o proprietário pode executar `recalcularNotasHistoricas()` para recalcular a coluna `nota_final` das avaliações válidas antigas a partir das quatro notas originais. O ranking também recalcula a média a partir dessas quatro notas, evitando que avaliações históricas continuem sendo exibidas com os pesos anteriores.
+Depois de atualizar o Apps Script, o proprietário pode executar `recalcularNotasHistoricas()` para recalcular a coluna `nota_final` das avaliações válidas antigas a partir das quatro notas originais. O ranking também recalcula a média a partir dessas quatro notas, garantindo que todos os registros válidos sejam exibidos pela mesma regra aritmética.
 
 ## Configurar Google
 
