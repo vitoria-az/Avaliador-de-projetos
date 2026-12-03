@@ -117,8 +117,12 @@ function doGet(e) {
 }
 
 function getProjetoPublico(id) {
-  const rows = planilha_().getSheetByName(ABAS.projetos).getDataRange().getValues();
-  const row = rows.slice(1).find((item) => String(item[0]) === String(id));
+  const sheet = planilha_().getSheetByName(ABAS.projetos);
+  const ultimaLinha = sheet.getLastRow();
+  if (ultimaLinha < 2) return null;
+  // Lê apenas as nove colunas utilizadas na ficha pública.
+  const rows = sheet.getRange(2, 1, ultimaLinha - 1, 9).getValues();
+  const row = rows.find((item) => String(item[0]) === String(id));
   if (!row) return null;
   return {
     id: String(row[0]), titulo: String(row[1]), modalidade: String(row[2]),
@@ -200,7 +204,11 @@ function submitVote(payload) {
     const sheetProjetos = ss.getSheetByName(ABAS.projetos);
     const sheetCodigos = ss.getSheetByName(ABAS.codigos);
     const sheetAvaliacoes = ss.getSheetByName(ABAS.avaliacoes);
-    const votos = sheetAvaliacoes.getDataRange().getValues().slice(1);
+    const ultimaLinhaVotos = sheetAvaliacoes.getLastRow();
+    // A verificação de duplicidade só precisa das colunas A:D, não da linha inteira.
+    const votos = ultimaLinhaVotos >= 2
+      ? sheetAvaliacoes.getRange(2, 1, ultimaLinhaVotos - 1, 4).getValues()
+      : [];
 
     const mesmaRequisicao = votos.find((row) => String(row[0]) === requestId);
     if (mesmaRequisicao) {
@@ -213,11 +221,15 @@ function submitVote(payload) {
     limitarTaxa_(hash);
     const config = configuracao_();
     if (config.votacao_aberta !== 'TRUE') throw new Error('A avaliação está fechada no momento.');
-    const projetoExiste = sheetProjetos.getDataRange().getValues().slice(1)
-      .some((row) => String(row[0]) === projetoId);
+    const ultimaLinhaProjetos = sheetProjetos.getLastRow();
+    const projetoExiste = ultimaLinhaProjetos >= 2 &&
+      sheetProjetos.getRange(2, 1, ultimaLinhaProjetos - 1, 1).getValues()
+        .some((row) => String(row[0]) === projetoId);
     if (!projetoExiste) throw new Error('Projeto não encontrado no catálogo.');
-    const codigoAtivo = sheetCodigos.getDataRange().getValues().slice(1)
-      .some((row) => String(row[0]) === hash && String(row[1]).toUpperCase() === 'TRUE');
+    const ultimaLinhaCodigos = sheetCodigos.getLastRow();
+    const codigoAtivo = ultimaLinhaCodigos >= 2 &&
+      sheetCodigos.getRange(2, 1, ultimaLinhaCodigos - 1, 2).getValues()
+        .some((row) => String(row[0]) === hash && String(row[1]).toUpperCase() === 'TRUE');
     if (!codigoAtivo) throw new Error('Código não autorizado ou desabilitado.');
     const duplicado = votos.some((row) => String(row[2]) === hash && String(row[3]) === projetoId);
     if (duplicado) throw new Error('Este código já avaliou este projeto.');
@@ -239,21 +251,32 @@ function getPublicRanking() {
   const ss = planilha_();
   const config = configuracao_();
   const minimo = Math.max(1, Number(config.minimo_ranking) || 5);
-  const projetos = ss.getSheetByName(ABAS.projetos).getDataRange().getValues().slice(1).filter((row) => row[0]);
-  const votos = ss.getSheetByName(ABAS.avaliacoes).getDataRange().getValues().slice(1).filter((row) => row[10] === 'VALIDO');
+  const sheetProjetos = ss.getSheetByName(ABAS.projetos);
+  const ultimaLinhaProjetos = sheetProjetos.getLastRow();
+  const projetos = ultimaLinhaProjetos >= 2
+    ? sheetProjetos.getRange(2, 1, ultimaLinhaProjetos - 1, 3).getValues().filter((row) => row[0])
+    : [];
+  const sheetAvaliacoes = ss.getSheetByName(ABAS.avaliacoes);
+  const ultimaLinhaAvaliacoes = sheetAvaliacoes.getLastRow();
+  // Lê somente ID do projeto, quatro notas, data e status.
+  const respostas = ultimaLinhaAvaliacoes >= 2
+    ? sheetAvaliacoes.getRange(2, 4, ultimaLinhaAvaliacoes - 1, 5).getValues()
+    : [];
+  const datasStatus = ultimaLinhaAvaliacoes >= 2
+    ? sheetAvaliacoes.getRange(2, 10, ultimaLinhaAvaliacoes - 1, 2).getValues()
+    : [];
   const agregados = {};
-  votos.forEach((row) => {
-    const notas = row.slice(4, 8).map(Number);
-    // Recalcula a média aritmética pelas quatro respostas originais,
-    // garantindo a mesma regra para avaliações antigas e novas.
+  respostas.forEach((row, index) => {
+    if (String(datasStatus[index][1]) !== 'VALIDO') return;
+    const notas = row.slice(1, 5).map(Number);
     if (notas.length !== 4 || notas.some((nota) => !Number.isInteger(nota) || nota < 1 || nota > 5)) return;
-    const id = String(row[3]);
+    const id = String(row[0]);
     if (!agregados[id]) agregados[id] = { quantidade: 0, soma: 0, criterios: [0, 0, 0, 0], atualizado: null };
     const item = agregados[id];
     item.quantidade += 1;
     item.soma += calcularNotaAritmetica_(notas);
     for (let i = 0; i < 4; i += 1) item.criterios[i] += notas[i];
-    const timestamp = new Date(row[9]);
+    const timestamp = new Date(datasStatus[index][0]);
     if (!item.atualizado || timestamp > item.atualizado) item.atualizado = timestamp;
   });
   const dados = projetos.map((row) => {
@@ -268,6 +291,7 @@ function getPublicRanking() {
     };
   });
   const resposta = { atualizado_em: new Date().toISOString(), minimo: minimo, dados: dados };
-  cache.put('ranking_publico_media_v2', JSON.stringify(resposta), 30);
+  // Cache de 2 minutos; avaliações novas invalidam o cache imediatamente.
+  cache.put('ranking_publico_media_v2', JSON.stringify(resposta), 120);
   return resposta;
 }
