@@ -469,3 +469,29 @@ footer{color:#8995ba!important;border-top-color:#303b60!important}
 @media(max-width:560px){
  #catalogo-projetos{padding:18px 14px!important;border-radius:16px!important;margin-bottom:24px!important}
 }
+
+
+/* Legibilidade: ampliar textos auxiliares e reforçar contraste */
+body{font-size:16px;line-height:1.65}
+.site-header .brand small{font-size:13px!important;line-height:1.5;color:#c7d1f3!important}
+.site-header .tag{font-size:12px!important}
+.header-nav button{font-size:14px!important;min-height:44px}
+.hero>small,.eyebrow{font-size:13px!important;line-height:1.5}
+.hero p{font-size:17px!important;line-height:1.75!important;color:#e0e6ff!important}
+.hero aside{font-size:14px!important;line-height:1.65!important;color:#e0e7ff!important}
+.hero-stats span{font-size:14px!important;line-height:1.5!important;color:#cbd5f5!important}
+.content-section .muted,.project-area,.project-meta,.filters label{font-size:14px!important;line-height:1.65!important;color:#c2cdec!important}
+.project-card h3{font-size:19px!important;line-height:1.45!important}
+.project-card p,.project-card .project-area{font-size:15px!important}
+.project-meta{font-size:13px!important;color:#b5c2e6!important}
+.project-action,.link{font-size:15px!important;min-height:44px}
+.filters input,.filters select{font-size:16px!important;min-height:48px}
+.tabs button,.mobile button{font-size:15px!important;min-height:46px}
+footer{font-size:13px!important;line-height:1.65!important;color:#b5c2e6!important}
+@media(max-width:560px){
+ .hero p{font-size:16px!important}
+ .hero aside{font-size:13px!important}
+ .hero-stats span{font-size:13px!important}
+ .project-card h3{font-size:18px!important}
+ .content-section .muted,.project-area,.project-meta{font-size:14px!important}
+}
