@@ -135,6 +135,15 @@
     @media(max-width:390px){.choice{flex-direction:column;min-height:58px;font-size:12px}.score{align-items:flex-start;flex-direction:column}.media-label{margin-left:0}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+    /* Escala de notas em botões táteis: a seleção fica preenchida */
+    .choices{gap:10px}
+    .choice{position:relative;min-height:56px;border:2px solid #3a4568;border-radius:14px;background:#141d3b;color:#c4cdef;font-size:16px;font-weight:800;transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease}
+    .choice input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0}
+    .choice:has(input:checked){background:linear-gradient(135deg,#5c4bd6,#8270ff);border-color:#b5aaff;color:#fff;box-shadow:0 0 0 3px rgba(130,112,255,.18),0 8px 20px rgba(105,84,245,.28);transform:translateY(-2px)}
+    .choice:has(input:focus-visible){outline:3px solid #81e5ff;outline-offset:4px}
+    .choice:active{transform:scale(.97)}
+    @media(max-width:520px){.choices{gap:7px}.choice{min-height:58px;border-radius:12px;font-size:16px}}
   </style>
 </head>
 <body>
