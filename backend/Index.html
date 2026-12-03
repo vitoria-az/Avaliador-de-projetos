@@ -144,7 +144,43 @@
     .choice:has(input:focus-visible){outline:3px solid #81e5ff;outline-offset:4px}
     .choice:active{transform:scale(.97)}
     @media(max-width:520px){.choices{gap:7px}.choice{min-height:58px;border-radius:12px;font-size:16px}}
-  </style>
+  
+    /* Legibilidade acessível: fontes auxiliares ampliadas e contraste reforçado */
+    body{font-size:16px;line-height:1.7}
+    .sub{font-size:16px!important;line-height:1.75!important;color:#e0e7ff!important}
+    .banner{font-size:15px!important;line-height:1.75!important;color:#f0f3ff!important}
+    .app-nav a{font-size:14px!important;min-height:48px;padding:12px 17px}
+    label{font-size:15px!important;line-height:1.5!important;color:#e0e7ff!important}
+    legend{font-size:17px!important;line-height:1.55!important;color:#fff!important}
+    .hint,.muted,.sub{font-size:15px!important;line-height:1.75!important;color:#cbd5f5!important}
+    .choice{font-size:17px!important;min-height:60px!important}
+    .choice span{line-height:1.4}
+    input[type=password],select{font-size:16px!important;min-height:52px!important}
+    button,.button{font-size:15px!important;min-height:52px!important}
+    .score{font-size:16px!important;line-height:1.6}
+    .score small{font-size:14px!important;line-height:1.6!important;color:#cbd5f5!important}
+    #previa{font-size:32px!important}
+    #mensagem{font-size:15px!important;line-height:1.75!important}
+    #resumo-ranking{font-size:16px!important;line-height:1.7!important;color:#e3e7ff!important}
+    #atualizacao{font-size:14px!important;line-height:1.7!important;color:#cbd5f5!important}
+    .ranking-item h3{font-size:19px!important;line-height:1.55!important}
+    .badge{font-size:14px!important;line-height:1.4!important;padding:8px 12px}
+    .media-label{font-size:14px!important;line-height:1.5!important;color:#cbd5f5!important}
+    .ranking-item .sample{font-size:14px!important;line-height:1.5!important;color:#e0e7ff!important}
+    .criterios,.ranking-item .criterios{font-size:14px!important;line-height:1.8!important;color:#cbd5f5!important}
+    .ranking-item .muted{font-size:14px!important;line-height:1.7!important;color:#cbd5f5!important}
+    .ranking-item a{font-size:15px!important;min-height:48px}
+    footer{font-size:14px!important;line-height:1.7!important;color:#bfc9e8!important}
+    @media(max-width:520px){
+      .sub{font-size:15px!important}
+      .banner{font-size:14px!important}
+      legend{font-size:16px!important}
+      .choice{font-size:16px!important;min-height:58px!important}
+      .ranking-item h3{font-size:18px!important}
+      .media-label{font-size:13px!important}
+      .ranking-item .sample,.criterios{font-size:13px!important}
+    }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
