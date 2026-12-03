@@ -329,3 +329,34 @@ footer{color:#7c8098;border-top-color:#e4e5ee}
  .site-header{border-radius:0 0 14px 14px;border-bottom-width:3px}
  .header-nav button{border:1px solid #e5e0f2}
 }
+
+/* Tela inicial: hierarquia clara, alto contraste e ações acessíveis */
+.hero{padding-top:clamp(44px,7vw,82px);padding-bottom:clamp(38px,6vw,70px);background:radial-gradient(ellipse at 86% 18%,rgba(185,167,255,.28),transparent 32%),radial-gradient(ellipse at 8% 100%,rgba(54,207,235,.18),transparent 36%),linear-gradient(120deg,#17123e 0%,#2c1c69 48%,#4d32a0 100%)}
+.hero h1{max-width:760px;font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-.035em}
+.hero p{max-width:620px;font-size:clamp(14px,1.5vw,17px);line-height:1.75}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.hero-actions button{min-height:50px;padding:13px 20px;border-radius:12px;font-size:14px;font-weight:800}
+.hero-primary{display:inline-flex;align-items:center;gap:12px;color:#2b1b66;background:#fff;border:1px solid #fff;box-shadow:0 8px 24px rgba(4,5,28,.18)}
+.hero-primary:hover{background:#f2edff;transform:translateY(-2px)}
+.hero-secondary{display:inline-flex;align-items:center;gap:12px;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.42)}
+.hero-secondary:hover{background:rgba(255,255,255,.17);transform:translateY(-2px)}
+.hero aside{max-width:700px;margin-top:20px}
+.hero-stats{width:min(760px,100%);margin:0 0 34px;border:1px solid #e7e2f4;border-radius:0 0 18px 18px}
+.content-section{scroll-margin-top:22px}
+.project-card{min-height:260px}
+@media(max-width:900px){.hero{padding-left:clamp(22px,6vw,48px);padding-right:clamp(22px,6vw,48px)}.hero-stats{width:100%}}
+@media(max-width:560px){
+.app{padding-left:12px;padding-right:12px}
+.hero{margin:0 -12px;padding:38px 20px 32px}
+.hero h1{font-size:clamp(36px,10.5vw,48px);letter-spacing:-.04em;line-height:1.07}
+.hero p{font-size:14px;line-height:1.7}
+.hero-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}
+.hero-actions button{width:100%;min-height:52px;justify-content:center}
+.hero aside{font-size:11px;padding:11px 13px}
+.hero-stats{margin:0 0 25px;padding:15px 8px;border-radius:0 0 14px 14px}
+.hero-stats div{padding:0 8px}
+.hero-stats strong{font-size:clamp(18px,5.5vw,23px)}
+.hero-stats span{font-size:9px;line-height:1.4}
+.content-section{scroll-margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.hero-actions button{transition:none}}
