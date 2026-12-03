@@ -243,8 +243,8 @@ function getPublicRanking() {
   const agregados = {};
   votos.forEach((row) => {
     const notas = row.slice(4, 8).map(Number);
-    // Recalcula pelas quatro respostas para que registros antigos, gravados
-    // com pesos, também passem a aparecer corretamente no ranking aritmético.
+    // Recalcula a média aritmética pelas quatro respostas originais,
+    // garantindo a mesma regra para avaliações antigas e novas.
     if (notas.length !== 4 || notas.some((nota) => !Number.isInteger(nota) || nota < 1 || nota > 5)) return;
     const id = String(row[3]);
     if (!agregados[id]) agregados[id] = { quantidade: 0, soma: 0, criterios: [0, 0, 0, 0], atualizado: null };
