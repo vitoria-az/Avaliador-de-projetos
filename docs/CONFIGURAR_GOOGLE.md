@@ -37,7 +37,7 @@ A integração de Google Drive/Sheets não está conectada a esta sessão. A equ
 7. Faça duas requisições simultâneas do mesmo par código/projeto: exatamente uma linha deve ser gravada.
 8. Confira a linha na aba privada `Avaliacoes`. Nunca compartilhe essa aba.
 
-O servidor recalcula a nota ponderada, confere o código em cada envio e usa `LockService.getScriptLock()` como seção crítica. A unicidade é por `(hash_codigo, id_projeto)`, não por IP/dispositivo. O ID de requisição é idempotente. Há controle de taxa sem registrar IP, MAC ou fingerprint.
+O servidor calcula a média aritmética simples das quatro notas, confere o código em cada envio e usa `LockService.getScriptLock()` como seção crítica. A unicidade é por `(hash_codigo, id_projeto)`, não por IP/dispositivo. O ID de requisição é idempotente. Há controle de taxa sem registrar IP, MAC ou fingerprint.
 
 ## 5. Implantar o Web App sem login de visitante
 
