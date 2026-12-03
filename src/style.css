@@ -297,3 +297,35 @@ footer{color:#7c8098;border-top-color:#e4e5ee}
  .hero p{font-size:14px}
  .hero-stats{margin-bottom:28px}
 }
+
+
+/* Moldura e contornos mais definidos no cabeçalho */
+.site-header{
+  border:1px solid #d9d0f4;
+  border-bottom:3px solid #6b4ac3;
+  border-radius:0 0 18px 18px;
+  box-shadow:0 8px 22px rgba(74,48,145,.09);
+  background:#fff;
+}
+.brand>b{
+  border:2px solid #8d76d5;
+  outline:3px solid #f0eaff;
+  outline-offset:2px;
+}
+.header-nav button{
+  border:1px solid #e5e0f2;
+  background:#fff;
+}
+.header-nav button.on{
+  border-color:#b9a9e8;
+  background:#f3efff;
+  box-shadow:inset 0 -2px 0 #7958d5;
+}
+.site-header>.tag{
+  border:1px solid #d8ccef;
+  box-shadow:inset 0 0 0 2px #faf8ff;
+}
+@media(max-width:560px){
+ .site-header{border-radius:0 0 14px 14px;border-bottom-width:3px}
+ .header-nav button{border:1px solid #e5e0f2}
+}
