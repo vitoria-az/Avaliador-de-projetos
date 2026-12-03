@@ -236,8 +236,8 @@ function submitVote(payload) {
     const notaFinal = calcularNotaAritmetica_(notas);
     const recibo = 'UIA-' + Utilities.getUuid().replace(/-/g, '').slice(0, 16).toUpperCase();
     sheetAvaliacoes.appendRow([requestId, recibo, hash, projetoId, notas[0], notas[1], notas[2], notas[3], notaFinal, new Date(), 'VALIDO']);
-    SpreadsheetApp.flush();
-    CacheService.getScriptCache().remove('ranking_publico_media_v2');
+    // Atualiza o cache do ranking com a nova avaliação sem recalcular a planilha inteira.
+    atualizarCacheRankingAposVoto_(projetoId, notas, notaFinal);
     return { ok: true, recibo: recibo, repetido: false, nota_final: notaFinal };
   } finally {
     lock.releaseLock();
@@ -258,16 +258,14 @@ function getPublicRanking() {
     : [];
   const sheetAvaliacoes = ss.getSheetByName(ABAS.avaliacoes);
   const ultimaLinhaAvaliacoes = sheetAvaliacoes.getLastRow();
-  // Lê somente ID do projeto, quatro notas, data e status.
-  const respostas = ultimaLinhaAvaliacoes >= 2
-    ? sheetAvaliacoes.getRange(2, 4, ultimaLinhaAvaliacoes - 1, 5).getValues()
-    : [];
-  const datasStatus = ultimaLinhaAvaliacoes >= 2
-    ? sheetAvaliacoes.getRange(2, 10, ultimaLinhaAvaliacoes - 1, 2).getValues()
+  // Uma leitura contínua D:K traz projeto, quatro notas, data e status.
+  // Isso reduz chamadas ao serviço da planilha durante a montagem inicial.
+  const registros = ultimaLinhaAvaliacoes >= 2
+    ? sheetAvaliacoes.getRange(2, 4, ultimaLinhaAvaliacoes - 1, 8).getValues()
     : [];
   const agregados = {};
-  respostas.forEach((row, index) => {
-    if (String(datasStatus[index][1]) !== 'VALIDO') return;
+  registros.forEach((row) => {
+    if (String(row[7]) !== 'VALIDO') return;
     const notas = row.slice(1, 5).map(Number);
     if (notas.length !== 4 || notas.some((nota) => !Number.isInteger(nota) || nota < 1 || nota > 5)) return;
     const id = String(row[0]);
@@ -276,7 +274,7 @@ function getPublicRanking() {
     item.quantidade += 1;
     item.soma += calcularNotaAritmetica_(notas);
     for (let i = 0; i < 4; i += 1) item.criterios[i] += notas[i];
-    const timestamp = new Date(datasStatus[index][0]);
+    const timestamp = new Date(row[6]);
     if (!item.atualizado || timestamp > item.atualizado) item.atualizado = timestamp;
   });
   const dados = projetos.map((row) => {
@@ -294,4 +292,35 @@ function getPublicRanking() {
   // Cache de 2 minutos; avaliações novas invalidam o cache imediatamente.
   cache.put('ranking_publico_media_v2', JSON.stringify(resposta), 120);
   return resposta;
+}
+
+/**
+ * Atualiza o ranking já cacheado em memória do Apps Script após um voto.
+ * A expiração curta continua garantindo que edições manuais no Sheets sejam
+ * refletidas automaticamente, mesmo quando não passam por submitVote.
+ */
+function atualizarCacheRankingAposVoto_(projetoId, notas, notaFinal) {
+  const cache = CacheService.getScriptCache();
+  const chave = 'ranking_publico_media_v2';
+  const salvo = cache.get(chave);
+  if (!salvo) return;
+  try {
+    const resposta = JSON.parse(salvo);
+    const projeto = (resposta.dados || []).find((item) => String(item.id_projeto) === String(projetoId));
+    if (!projeto) return;
+    const anterior = Number(projeto.quantidade) || 0;
+    const novaQuantidade = anterior + 1;
+    projeto.media_final = Math.round((((Number(projeto.media_final) || 0) * anterior + notaFinal) / novaQuantidade) * 100) / 100;
+    projeto.medias_criterios = notas.map((nota, index) => {
+      const mediaAnterior = Number((projeto.medias_criterios || [])[index]) || 0;
+      return Math.round(((mediaAnterior * anterior + Number(nota)) / novaQuantidade) * 100) / 100;
+    });
+    projeto.quantidade = novaQuantidade;
+    projeto.atualizado_em = new Date().toISOString();
+    resposta.atualizado_em = projeto.atualizado_em;
+    cache.put(chave, JSON.stringify(resposta), 120);
+  } catch (erro) {
+    // Cache inválido não deve impedir o registro de uma avaliação.
+    cache.remove(chave);
+  }
 }
