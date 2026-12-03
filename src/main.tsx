@@ -107,6 +107,12 @@ function App() {
           <aside>Este protótipo acadêmico não representa votação, julgamento, nota científica ou ranking oficial do Universo IF.</aside>
         </section>
 
+        <section className="hero-stats" aria-label="Resumo da mostra">
+          <div><strong>46</strong><span>projetos</span></div>
+          <div><strong>02</strong><span>modalidades</span></div>
+          <div><strong>IFMA</strong><span>Mostra 2026.2</span></div>
+        </section>
+
         {botoesNavegacao('tabs')}
 
         {aba === 'projetos' && (
