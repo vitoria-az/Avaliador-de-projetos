@@ -94,9 +94,10 @@ function App() {
       <header className="site-header">
         <a className="brand" href="#projetos" onClick={() => navegar('projetos')} aria-label="Universo IF Avalia — página inicial">
           <b aria-hidden="true">IF</b>
-          <span><strong>Universo IF Avalia</strong><small>Participação popular educativa</small></span>
+          <span><strong>Universo IF <em>Avalia</em></strong><small>Mostra acadêmica · IFMA</small></span>
         </a>
-        <span className="tag">PROTÓTIPO ACADÊMICO</span>
+        <div className="header-navigation">{botoesNavegacao('header-nav')}</div>
+        <span className="tag"><span aria-hidden="true" className="tag-dot"></span> Mostra 2026.2</span>
       </header>
 
       <main id="conteudo-principal" tabIndex={-1}>
@@ -113,9 +114,7 @@ function App() {
           <div><strong>IFMA</strong><span>Mostra 2026.2</span></div>
         </section>
 
-        {botoesNavegacao('tabs')}
-
-        {aba === 'projetos' && (
+                {aba === 'projetos' && (
           <section className="content-section" aria-labelledby="titulo-projetos">
             <div className="section-heading">
               <div><small className="eyebrow">CATÁLOGO OFICIAL DA PROGRAMAÇÃO</small><h2 id="titulo-projetos" tabIndex={-1}>{selecionado ? 'Detalhes do projeto' : 'Projetos'}</h2></div>
