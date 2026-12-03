@@ -144,8 +144,9 @@ function calcularNotaAritmetica_(notas) {
       notas.some((nota) => !Number.isInteger(Number(nota)) || Number(nota) < 1 || Number(nota) > 5)) {
     throw new Error('Informe quatro notas inteiras entre 1 e 5.');
   }
+  // Média aritmética simples: cada um dos quatro critérios tem o mesmo peso.
   const soma = notas.reduce((total, nota) => total + Number(nota), 0);
-  return Math.round((soma / notas.length) * 100) / 100;
+  return Math.round((soma / 4) * 100) / 100;
 }
 
 // Execute manualmente uma vez, após atualizar o Apps Script, para migrar
