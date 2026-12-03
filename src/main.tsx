@@ -104,8 +104,12 @@ function App() {
         <section className="hero" aria-labelledby="titulo-principal">
           <small>IFMA · WEB MOBILE · 2026.2</small>
           <h1 id="titulo-principal">Conheça. Avalie.<br /><i>Participe.</i></h1>
-          <p>Explore os projetos da Mostra Nacional e da Mostra de Extensão e registre sua percepção sobre as apresentações.</p>
-          <aside>Este protótipo acadêmico não representa votação, julgamento, nota científica ou ranking oficial do Universo IF.</aside>
+          <p>Explore os projetos da Mostra Nacional e da Mostra de Extensão. Escolha uma apresentação e avalie com facilidade, no computador ou no celular.</p>
+          <div className="hero-actions">
+            <button type="button" className="hero-primary" onClick={() => { navegar('projetos'); document.getElementById('catalogo-projetos')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Explorar projetos <span aria-hidden="true">↓</span></button>
+            <button type="button" className="hero-secondary" onClick={() => navegar('ranking')}>Ver ranking <span aria-hidden="true">↗</span></button>
+          </div>
+          <aside>Protótipo acadêmico de participação educativa. Não é votação nem ranking oficial do Universo IF.</aside>
         </section>
 
         <section className="hero-stats" aria-label="Resumo da mostra">
@@ -115,7 +119,7 @@ function App() {
         </section>
 
                 {aba === 'projetos' && (
-          <section className="content-section" aria-labelledby="titulo-projetos">
+          <section id="catalogo-projetos" className="content-section" aria-labelledby="titulo-projetos">
             <div className="section-heading">
               <div><small className="eyebrow">CATÁLOGO OFICIAL DA PROGRAMAÇÃO</small><h2 id="titulo-projetos" tabIndex={-1}>{selecionado ? 'Detalhes do projeto' : 'Projetos'}</h2></div>
               <span className="count" role="status" aria-live="polite" aria-atomic="true">{selecionado ? '46 projetos no catálogo' : `${filtrados.length} de 46 projetos`}</span>
