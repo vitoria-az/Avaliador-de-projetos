@@ -443,3 +443,29 @@ h2{color:#f2f3ff!important}.eyebrow{color:#a99cff!important}
 footer{color:#8995ba!important;border-top-color:#303b60!important}
 .mobile{background:rgba(9,13,37,.97)!important;border-top-color:#30395f!important}
 @media(max-width:560px){.hero-stats{background:transparent!important}.hero-stats div{background:linear-gradient(145deg,#1a2448,#121b39)!important}}
+
+
+/* Catálogo: o próprio bloco "Projetos" recebe fundo escuro explícito */
+#catalogo-projetos,
+#catalogo-projetos.content-section{
+  display:block!important;
+  width:100%!important;
+  min-width:0;
+  padding:28px!important;
+  margin:0 0 32px!important;
+  color:#eef1ff!important;
+  background:#0d1530!important;
+  background-image:linear-gradient(145deg,rgba(25,35,72,.98),rgba(11,19,43,.98))!important;
+  border:1px solid #303b60!important;
+  border-radius:22px!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.24)!important;
+}
+#catalogo-projetos .section-heading,
+#catalogo-projetos .filters,
+#catalogo-projetos .cards{background:transparent!important}
+#catalogo-projetos .filters input,
+#catalogo-projetos .filters select{background:#111b38!important;color:#f0f2ff!important}
+#catalogo-projetos .project-card{background:linear-gradient(145deg,#1a2448,#101833)!important}
+@media(max-width:560px){
+ #catalogo-projetos{padding:18px 14px!important;border-radius:16px!important;margin-bottom:24px!important}
+}
