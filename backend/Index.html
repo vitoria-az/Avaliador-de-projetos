@@ -340,21 +340,22 @@ function atualizarRanking() {
   google.script.run.withSuccessHandler((resposta) => {
     lista.textContent = '';
     lista.setAttribute('aria-busy', 'false');
-    const itens = (resposta.dados || []).filter((p) => p.modalidade === modalidade);
-    itens.sort((a, b) => {
-      const elegivelA = a.quantidade >= resposta.minimo;
-      const elegivelB = b.quantidade >= resposta.minimo;
-      if (elegivelA !== elegivelB) return elegivelA ? -1 : 1;
-      const diferenca = (b.media_final ?? -1) - (a.media_final ?? -1);
-      if (Math.abs(diferenca) > 1e-9) return diferenca;
-      return a.titulo.localeCompare(b.titulo, 'pt-BR') || a.id_projeto.localeCompare(b.id_projeto);
-    });
-    const elegiveis = itens.filter((p) => p.quantidade >= resposta.minimo).length;
-    resumo.textContent = elegiveis + ' de ' + itens.length + ' projetos já atingiram a amostra mínima de ' + resposta.minimo + ' avaliações.';
-    let posicao = 0;
+    const todos = (resposta.dados || []).filter((p) => p.modalidade === modalidade);
+    const itens = todos
+      .filter((p) => p.quantidade >= resposta.minimo && p.media_final !== null && p.media_final !== undefined)
+      .sort((a, b) => {
+        const diferenca = Number(b.media_final) - Number(a.media_final);
+        if (Math.abs(diferenca) > 1e-9) return diferenca;
+        return a.titulo.localeCompare(b.titulo, 'pt-BR') || a.id_projeto.localeCompare(b.id_projeto);
+      })
+      .slice(0, 3);
+    resumo.textContent = itens.length
+      ? 'Top ' + itens.length + ' projetos com maiores médias (mínimo de ' + resposta.minimo + ' avaliações por projeto).'
+      : 'Ainda não há projetos com avaliações suficientes para formar o Top 3.';
     itens.forEach((p, index) => {
-      const elegivel = p.quantidade >= resposta.minimo;
-      const notaDisponivel = p.media_final !== null && p.media_final !== undefined;
+      const elegivel = true;
+      const notaDisponivel = true;
+      const posicao = index + 1;
       const card = document.createElement('li');
       card.className = 'ranking-item';
       card.style.animationDelay = Math.min(index * 25, 250) + 'ms';
@@ -362,12 +363,11 @@ function atualizarRanking() {
       cabecalho.className = 'ranking-head';
       const badge = document.createElement('span');
       badge.className = 'badge';
-      const lugar = elegivel ? ++posicao : null;
-      badge.textContent = elegivel ? lugar + 'º lugar' : 'Aguardando amostra mínima';
-      if (lugar && lugar <= 3) {
-        card.classList.add('top-' + lugar);
-        if (lugar === 1) badge.classList.add('top');
-      }
+      const lugar = posicao;
+      const medalhas = ['🥇 1º lugar', '🥈 2º lugar', '🥉 3º lugar'];
+      badge.textContent = medalhas[lugar - 1];
+      card.classList.add('top-' + lugar);
+      if (lugar === 1) badge.classList.add('top');
       const media = document.createElement('strong');
       media.className = 'media';
       media.textContent = notaDisponivel ? formatarNota(p.media_final) + ' / 5' : '--';
@@ -381,7 +381,7 @@ function atualizarRanking() {
       card.appendChild(titulo);
       const quantidade = document.createElement('p');
       quantidade.className = 'sample';
-      quantidade.textContent = p.quantidade + ' de ' + resposta.minimo + ' avaliações mínimas';
+      quantidade.textContent = p.quantidade + ' avaliações válidas';
       card.appendChild(quantidade);
       const trilha = document.createElement('div');
       trilha.className = 'media-track';
