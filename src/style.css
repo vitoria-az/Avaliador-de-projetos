@@ -89,3 +89,140 @@ footer{display:flex;justify-content:space-between;gap:12px;margin:58px 0 0;paddi
 @media(max-width:900px){.app{padding:0 24px}.hero{margin:0 -24px;padding-left:7vw;padding-right:7vw}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.site-header{margin:0 -24px;padding-left:24px;padding-right:24px}}
 @media(max-width:560px){.app{padding:0 16px 88px}.site-header{min-height:72px;margin:0 -16px;padding:10px 16px}.brand>b{width:39px;height:39px}.brand strong{font-size:14px}.brand small{font-size:10px}.tag{font-size:8px;padding:6px 8px;letter-spacing:.04em}.hero{margin:0 -16px;padding:46px 21px 38px}.hero h1{font-size:clamp(40px,12vw,55px);letter-spacing:-1.3px}.hero-stats{width:100%;padding:17px 13px;margin-bottom:25px}.hero-stats div{padding:0 12px}.hero-stats strong{font-size:21px}.hero-stats span{font-size:10px}.tabs{display:none}.cards,.filters{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column;gap:0}.count{margin-top:-10px}.detail dl{grid-template-columns:88px 1fr}.primary,.secondary,.primary-link{width:100%}.mobile{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #30395f;background:rgba(9,13,37,.96);backdrop-filter:blur(15px)}.mobile button{min-height:48px;padding:8px 4px;font-size:12px;border-radius:8px}footer{display:grid;gap:7px;margin-top:42px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Universo IF Avalia — visual inspirado em plataformas de eventos acadêmicos */
+:root{
+  color:#20243a;
+  background:#f5f6fb;
+  color-scheme:light;
+}
+body{
+  color:#20243a;
+  background:#f5f6fb;
+}
+.site-header{
+  color:#252344;
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid #e6e7f0;
+  box-shadow:0 4px 18px rgba(28,25,70,.04);
+}
+.brand small{color:#777b96}
+.tag{
+  color:#5b43b8;
+  border-color:#e1dafa;
+  background:#f4f0ff;
+}
+.hero{
+  background:
+    radial-gradient(ellipse at 85% 15%,rgba(255,255,255,.16),transparent 31%),
+    radial-gradient(ellipse at 8% 100%,rgba(135,115,255,.3),transparent 35%),
+    linear-gradient(115deg,#4b2ca8 0%,#6544c7 55%,#7957d5 100%);
+  border-bottom:0;
+}
+.hero h1{letter-spacing:-2.2px}
+.hero h1 i{color:#e5dcff;text-shadow:none}
+.hero p{color:#f1edff}
+.hero aside{
+  color:#fff;
+  border-color:rgba(255,255,255,.3);
+  border-left-color:#d7caff;
+  background:rgba(255,255,255,.1);
+}
+.hero-stats{
+  color:#20243a;
+  border-color:#e7e4f5;
+  border-top:0;
+  background:#fff;
+  box-shadow:0 12px 34px rgba(39,28,94,.08);
+}
+.hero-stats div{border-right-color:#eceaf4}
+.hero-stats strong{color:#4e35a6}
+.hero-stats span{color:#777b96}
+.tabs{
+  border-color:#e5e3ef;
+  background:#fff;
+  box-shadow:0 8px 26px rgba(39,28,94,.06);
+}
+.tabs button{color:#696d87}
+.tabs button:hover{color:#4f35ad;background:#f4f0ff}
+.tabs button.on,.mobile button.on{
+  color:#fff;
+  background:linear-gradient(115deg,#5c3bb7,#7958d5);
+  box-shadow:0 6px 18px rgba(92,59,183,.22);
+}
+h2{color:#24213f}
+.eyebrow{color:#7153c3}
+.count{
+  color:#5b43b8;
+  border-color:#e5defa;
+  background:#f2edff;
+}
+.muted,.count{color:#777b96}
+.filters label{color:#565b75}
+.filters input,.filters select{
+  color:#292b43;
+  border-color:#e1e3ed;
+  background:#fff;
+  box-shadow:0 2px 5px rgba(32,30,70,.025);
+}
+.filters input:focus,.filters select:focus{
+  border-color:#8063d2;
+  outline-color:rgba(128,99,210,.18);
+}
+.filters input::placeholder{color:#8b8fa5}
+.project-card,.panel{
+  border-color:#e7e7f0;
+  background:#fff;
+  box-shadow:0 7px 24px rgba(30,28,68,.045);
+}
+.project-card:before{background:linear-gradient(90deg,#6745c4,#9a83e7)}
+.project-card:hover{
+  border-color:#cfc3f3;
+  box-shadow:0 16px 34px rgba(53,36,121,.1);
+}
+.pill{
+  color:#6347b5;
+  border-color:#e4dcfa;
+  background:#f5f1ff;
+}
+.project-card h3,.panel h3{color:#24213f}
+.project-area{color:#666b85}
+.project-meta{color:#7c8098}
+.project-action{color:#6849bd}
+.project-action:hover{color:#4c2da9}
+.empty{
+  color:#5f647d;
+  border-color:#d9d8e8;
+  background:#fff;
+}
+.detail dl,dl{color:#3d4058}
+dt{color:#777b96}
+dd{color:#30334c}
+.link{color:#6849bd}
+.link:hover{color:#4c2da9}
+.primary,.primary-link{
+  background:linear-gradient(115deg,#5c3bb7,#7958d5);
+  box-shadow:0 7px 18px rgba(92,59,183,.2);
+}
+.primary:hover,.primary-link:hover{box-shadow:0 11px 24px rgba(92,59,183,.28)}
+.secondary{
+  color:#5b43b8;
+  border-color:#e1dafa;
+  background:#f5f1ff;
+}
+.secondary:hover{background:#ebe4ff}
+.rules{color:#5f647d}
+.hint{color:#777b96}
+footer{color:#7c8098;border-top-color:#e4e5ee}
+.mobile{
+  border-top-color:#e5e3ef;
+  background:rgba(255,255,255,.96);
+}
+.mobile button{color:#696d87}
+.mobile button:hover{color:#4f35ad;background:#f4f0ff}
+@media(max-width:560px){
+  .hero h1{letter-spacing:-1.2px}
+  .hero-stats{border-radius:0 0 16px 16px}
+  .project-card,.panel{border-radius:16px}
+}
