@@ -495,3 +495,28 @@ footer{font-size:13px!important;line-height:1.65!important;color:#b5c2e6!importa
  .project-card h3{font-size:18px!important}
  .content-section .muted,.project-area,.project-meta{font-size:14px!important}
 }
+
+
+/* Paleta azul original: substitui os acentos violetas sem alterar o layout */
+:root{color-scheme:dark}
+.brand>b{background:linear-gradient(135deg,#1d4ed8,#38bdf8)!important;box-shadow:0 0 24px rgba(56,189,248,.22)!important}
+.tag{color:#cfe7ff!important;border-color:#294b78!important;background:#122747!important}
+.tag-dot{background:#38bdf8!important;box-shadow:0 0 0 3px rgba(56,189,248,.13)!important}
+.hero{background:radial-gradient(ellipse at 86% 18%,rgba(56,189,248,.22),transparent 32%),radial-gradient(ellipse at 8% 100%,rgba(37,99,235,.22),transparent 36%),linear-gradient(120deg,#101f3d 0%,#123c78 52%,#1856a0 100%)!important}
+.hero h1 i{color:#9de7ff!important;text-shadow:0 0 25px rgba(56,189,248,.2)!important}
+.hero>small,.eyebrow{color:#8edcff!important}
+.hero aside{border-left-color:#38bdf8!important}
+.hero-stats div{border-color:#29466e!important;background:linear-gradient(145deg,#1a3155,#122644)!important}
+.tabs button.on,.mobile button.on,.header-nav button.on{color:#fff!important;background:linear-gradient(115deg,#1d4ed8,#2876cf)!important;border-color:#60a5fa!important;box-shadow:0 6px 18px rgba(37,99,235,.22)!important}
+.header-nav button:hover,.mobile button:hover{color:#fff!important;background:#1b3559!important}
+.count{color:#cfe7ff!important;background:#142d50!important;border-color:#315987!important}
+.project-card:before{background:linear-gradient(90deg,#2563eb,#38bdf8)!important}
+.project-card:hover{border-color:#3976b8!important;box-shadow:0 16px 34px rgba(15,76,145,.18)!important}
+.pill{color:#cfe7ff!important;border-color:#315987!important;background:#142d50!important}
+.project-action,.link{color:#8ecbff!important}
+.project-action:hover,.link:hover{color:#a5efff!important}
+.primary,.primary-link{background:linear-gradient(115deg,#1d4ed8,#2876cf)!important;box-shadow:0 7px 18px rgba(37,99,235,.22)!important}
+.secondary{color:#cfe7ff!important;border-color:#315987!important;background:#142d50!important}
+.secondary:hover{background:#1b3b65!important}
+.filters input:focus,.filters select:focus{border-color:#60a5fa!important;outline-color:rgba(96,165,250,.2)!important}
+:focus-visible{outline-color:#38bdf8!important}
