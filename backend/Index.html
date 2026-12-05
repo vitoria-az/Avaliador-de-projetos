@@ -123,6 +123,13 @@
     .media-track{height:9px;margin:12px 0 8px;overflow:hidden;border-radius:20px;background:#2b3658}
     .media-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8171ff,#35d2ed);transition:width .5s ease}
     .criterios{margin:12px 0;color:#aab6d8;font-size:11px;line-height:1.8}
+    .radar-heading{margin:18px 0 0;color:#d9ddff;font-size:13px;font-weight:800}
+    .radar-chart{display:block;width:100%;max-width:340px;height:auto;margin:4px auto 10px;overflow:visible}
+    .radar-grid{fill:none;stroke:#465276;stroke-width:1}
+    .radar-axis{stroke:#465276;stroke-width:1;stroke-dasharray:3 4}
+    .radar-area{fill:rgba(130,112,255,.28);stroke:#8b7bff;stroke-width:2.5;stroke-linejoin:round}
+    .radar-point{fill:#a5efff;stroke:#171d42;stroke-width:2}
+    .radar-label{fill:#cbd5f5;font:600 10px 'DM Sans',Arial,sans-serif}
     .ranking-item .muted{font-size:11px}
     .ranking-item a{display:inline-flex;align-items:center;min-height:42px;color:#a99cff;font-size:12px;font-weight:800;text-decoration:none}
     .ranking-item a:hover{color:#a5efff;text-decoration:underline;text-underline-offset:4px}
@@ -331,6 +338,68 @@ function criarUuidSeguro() {
 function formatarNota(valor) {
   return Number(valor).toFixed(2).replace('.', ',');
 }
+function criarGraficoRadar(projeto) {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(namespace, 'svg');
+  svg.setAttribute('viewBox', '0 0 300 260');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('class', 'radar-chart');
+  svg.setAttribute('aria-label', 'Gráfico radar das médias por critério para ' + projeto.titulo);
+  const descricao = document.createElementNS(namespace, 'title');
+  descricao.textContent = 'Desempenho por critério: ' + projeto.titulo;
+  svg.appendChild(descricao);
+
+  const centro = { x: 150, y: 128 };
+  const raio = 82;
+  const angulos = [-Math.PI / 2, 0, Math.PI / 2, Math.PI];
+  const nomes = ['Criatividade', 'Clareza', 'Relevância', 'Demonstração'];
+  const valores = Array.isArray(projeto.medias_criterios) ? projeto.medias_criterios : [];
+
+  function ponto(nivel, angulo) {
+    const distancia = raio * nivel / 5;
+    return [centro.x + Math.cos(angulo) * distancia, centro.y + Math.sin(angulo) * distancia];
+  }
+  function elemento(nome, atributos) {
+    const el = document.createElementNS(namespace, nome);
+    Object.keys(atributos).forEach((chave) => el.setAttribute(chave, String(atributos[chave])));
+    svg.appendChild(el);
+    return el;
+  }
+
+  [1, 2, 3, 4, 5].forEach((nivel) => {
+    const pontos = angulos.map((angulo) => ponto(nivel, angulo).join(',')).join(' ');
+    elemento('polygon', { points: pontos, class: 'radar-grid' });
+  });
+  angulos.forEach((angulo) => {
+    const fim = ponto(5, angulo);
+    elemento('line', { x1: centro.x, y1: centro.y, x2: fim[0], y2: fim[1], class: 'radar-axis' });
+  });
+
+  const pontosValidos = angulos.map((angulo, indice) => {
+    const valor = valores[indice];
+    return Number.isFinite(Number(valor)) ? ponto(Math.max(0, Math.min(5, Number(valor))), angulo) : [centro.x, centro.y];
+  });
+  elemento('polygon', {
+    points: pontosValidos.map((p) => p.join(',')).join(' '),
+    class: 'radar-area'
+  });
+  pontosValidos.forEach((p) => elemento('circle', { cx: p[0], cy: p[1], r: 4, class: 'radar-point' }));
+
+  const posicoes = [
+    { x: 150, y: 17, anchor: 'middle' },
+    { x: 290, y: 132, anchor: 'end' },
+    { x: 150, y: 250, anchor: 'middle' },
+    { x: 10, y: 132, anchor: 'start' }
+  ];
+  nomes.forEach((nome, indice) => {
+    const texto = elemento('text', {
+      x: posicoes[indice].x, y: posicoes[indice].y,
+      'text-anchor': posicoes[indice].anchor, class: 'radar-label'
+    });
+    texto.textContent = nome;
+  });
+  return svg;
+}
 function atualizarRanking() {
   const lista = document.getElementById('lista-ranking');
   const modalidade = document.getElementById('modalidade').value;
@@ -400,6 +469,11 @@ function atualizarRanking() {
       const nomes = ['Criatividade', 'Clareza', 'Relevância', 'Demonstração'];
       criterios.textContent = nomes.map((nome, i) => nome + ': ' + (p.medias_criterios[i] == null ? '—' : formatarNota(p.medias_criterios[i]))).join(' · ');
       card.appendChild(criterios);
+      const graficoTitulo = document.createElement('p');
+      graficoTitulo.className = 'radar-heading';
+      graficoTitulo.textContent = 'Desempenho por critério';
+      card.appendChild(graficoTitulo);
+      card.appendChild(criarGraficoRadar(p));
       const atualizado = document.createElement('p');
       atualizado.className = 'muted';
       atualizado.textContent = p.atualizado_em ? 'Última avaliação: ' + new Date(p.atualizado_em).toLocaleString('pt-BR') : 'Ainda não recebeu avaliações.';
