@@ -209,6 +209,14 @@
     .ranking-item a:hover{color:#9de7ff!important}
     .ranking-item.top-1{border-color:#c5a34d!important}
 
+
+/* Pódio Top 3: 2º, 1º, 3º — adapta para telas pequenas */
+#lista-ranking{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"segundo primeiro terceiro";align-items:end;gap:14px}
+#lista-ranking .ranking-item:nth-child(1){grid-area:primeiro;transform:translateY(-18px);border:2px solid #f0c75e;background:radial-gradient(ellipse at 50% 0%,rgba(240,199,94,.22),transparent 65%),linear-gradient(145deg,#24365c,#142344);box-shadow:0 16px 34px rgba(240,199,94,.15)}
+#lista-ranking .ranking-item:nth-child(2){grid-area:segundo;border:2px solid #aab8ce}
+#lista-ranking .ranking-item:nth-child(3){grid-area:terceiro;border:2px solid #c58c68}
+#lista-ranking .ranking-item{height:100%;display:flex;flex-direction:column;overflow-wrap:anywhere}
+@media(max-width:680px){#lista-ranking{grid-template-columns:1fr;grid-template-areas:"primeiro" "segundo" "terceiro";align-items:stretch}#lista-ranking .ranking-item:nth-child(1){transform:none}}
 </style>
 </head>
 <body>
@@ -432,20 +440,24 @@ function atualizarRanking() {
     lista.textContent = '';
     lista.setAttribute('aria-busy', 'false');
     const todos = (resposta.dados || []).filter((p) => p.modalidade === modalidade);
+    // Exibe classificação provisória assim que houver avaliações válidas.
     const itens = todos
-      .filter((p) => p.quantidade >= resposta.minimo && p.media_final !== null && p.media_final !== undefined)
+      .filter((p) => Number(p.quantidade) > 0 && p.media_final !== null && p.media_final !== undefined)
       .sort((a, b) => {
         const diferenca = Number(b.media_final) - Number(a.media_final);
         if (Math.abs(diferenca) > 1e-9) return diferenca;
         return a.titulo.localeCompare(b.titulo, 'pt-BR') || a.id_projeto.localeCompare(b.id_projeto);
       })
       .slice(0, 3);
+    const todosElegiveis = itens.length > 0 && itens.every((p) => Number(p.quantidade) >= Number(resposta.minimo));
     resumo.textContent = itens.length
-      ? 'Top ' + itens.length + ' projetos com maiores médias (mínimo de ' + resposta.minimo + ' avaliações por projeto).'
-      : 'Ainda não há projetos com avaliações suficientes para formar o Top 3.';
+      ? (todosElegiveis
+          ? 'Top ' + itens.length + ' projetos com maiores médias; todos atingiram o mínimo de ' + resposta.minimo + ' avaliações.'
+          : 'Top ' + itens.length + ' provisório por média aritmética. A posição pode mudar; o mínimo de ' + resposta.minimo + ' avaliações ainda não foi atingido por todos.')
+      : 'Ainda não há avaliações registradas nesta modalidade.';
     itens.forEach((p, index) => {
-      const elegivel = true;
-      const notaDisponivel = true;
+      const elegivel = Number(p.quantidade) >= Number(resposta.minimo);
+      const notaDisponivel = p.media_final !== null && p.media_final !== undefined;
       const posicao = index + 1;
       const card = document.createElement('li');
       card.className = 'ranking-item';
