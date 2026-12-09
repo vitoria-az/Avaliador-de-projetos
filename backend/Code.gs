@@ -220,7 +220,7 @@ function submitVote(payload) {
 
     limitarTaxa_(hash);
     const config = configuracao_();
-    if (config.votacao_aberta !== 'TRUE') throw new Error('A avaliação está fechada no momento.');
+    if (String(config.votacao_aberta || '').trim().toUpperCase() !== 'TRUE') throw new Error('A avaliação está fechada no momento.');
     const ultimaLinhaProjetos = sheetProjetos.getLastRow();
     const projetoExiste = ultimaLinhaProjetos >= 2 &&
       sheetProjetos.getRange(2, 1, ultimaLinhaProjetos - 1, 1).getValues()
