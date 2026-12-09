@@ -209,6 +209,26 @@
     .ranking-item a:hover{color:#9de7ff!important}
     .ranking-item.top-1{border-color:#c5a34d!important}
 
+
+    /* Pódio responsivo do Top 3: 2º à esquerda, 1º no centro, 3º à direita */
+    #lista-ranking{
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-areas:"segundo primeiro terceiro";
+      align-items:end;
+      gap:14px;
+    }
+    #lista-ranking .ranking-item:nth-child(1){grid-area:primeiro;transform:translateY(-22px);border:2px solid #f0c75e;background:radial-gradient(ellipse at 50% 0%,rgba(240,199,94,.22),transparent 65%),linear-gradient(145deg,#24365c,#142344);box-shadow:0 16px 34px rgba(240,199,94,.15)}
+    #lista-ranking .ranking-item:nth-child(2){grid-area:segundo;transform:translateY(0);border:2px solid #aab8ce}
+    #lista-ranking .ranking-item:nth-child(3){grid-area:terceiro;transform:translateY(0);border:2px solid #c58c68}
+    #lista-ranking .ranking-item{height:100%;display:flex;flex-direction:column;overflow-wrap:anywhere}
+    #lista-ranking .ranking-item .media-track{margin-top:8px}
+    #lista-ranking .ranking-item .criterios{overflow-wrap:anywhere}
+    @media(max-width:680px){
+      #lista-ranking{grid-template-columns:1fr;grid-template-areas:"primeiro" "segundo" "terceiro";align-items:stretch}
+      #lista-ranking .ranking-item:nth-child(1){transform:none}
+      #lista-ranking .ranking-item:nth-child(2),#lista-ranking .ranking-item:nth-child(3){transform:none}
+    }
+
 </style>
 </head>
 <body>
