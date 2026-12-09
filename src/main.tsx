@@ -106,8 +106,10 @@ function App() {
           <h1 id="titulo-principal">Conheça. Avalie.<br /><i>Participe.</i></h1>
           <p>Explore os projetos da Mostra Nacional e da Mostra de Extensão. Escolha uma apresentação e avalie com facilidade, no computador ou no celular.</p>
           <div className="hero-actions">
-            <button type="button" className="hero-primary" onClick={() => { navegar('projetos'); document.getElementById('catalogo-projetos')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}>Explorar projetos <span aria-hidden="true">↓</span></button>
-            <button type="button" className="hero-secondary" onClick={() => navegar('ranking')}>Ver ranking <span aria-hidden="true">↗</span></button>
+            <button type="button" className="hero-primary" onClick={() => { navegar('projetos'); requestAnimationFrame(() => document.getElementById('catalogo-projetos')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }}>
+              Acessar projetos <span aria-hidden="true">→</span>
+            </button>
+            <span className="hero-action-hint">Projetos, avaliações e ranking em um só lugar</span>
           </div>
           <aside>Protótipo acadêmico de participação educativa. Não é votação nem ranking oficial do Universo IF.</aside>
         </section>
