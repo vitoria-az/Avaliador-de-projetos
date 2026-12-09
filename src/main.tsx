@@ -192,12 +192,12 @@ function App() {
             <small className="eyebrow">AVALIAÇÃO EDUCATIVA</small>
             <h2 id="titulo-avaliar" tabIndex={-1}>Avaliar apresentação</h2>
             {selecionado ? (
-              <article className="panel" aria-labelledby="titulo-projeto-avaliar">
+              <article className="panel evaluation-panel" aria-labelledby="titulo-projeto-avaliar">
                 <small className="pill">{selecionado.modalidade}</small>
                 <h3 id="titulo-projeto-avaliar">{selecionado.titulo}</h3>
                 <p className="muted">{dataPt(selecionado.data)} · {selecionado.inicio}–{selecionado.fim} · {selecionado.local}</p>
                 <p>O formulário de avaliação abre em uma tela segura do Google Apps Script. Não é necessário criar conta nem fazer login: basta informar o código de participação entregue pela organização.</p>
-                {urlAvaliacao ? <a className="primary-link" href={urlAvaliacao} target="_blank" rel="noopener noreferrer" aria-label="Abrir formulário de avaliação em nova guia">Abrir formulário de avaliação ↗</a> : <div className="empty" role="status">A conexão com a avaliação ainda não foi configurada. Depois de implantar o Apps Script, cadastre a variável pública <code>VITE_APPS_SCRIPT_URL</code> nas variáveis do repositório e execute novamente o build.</div>}
+                {urlAvaliacao ? <a className="primary-link" href={urlAvaliacao} target="_blank" rel="noopener noreferrer" aria-label="Acessar avaliação em nova guia">Acessar avaliação <span aria-hidden="true">↗</span></a> : <div className="empty" role="status">A conexão com a avaliação ainda não foi configurada. Depois de implantar o Apps Script, cadastre a variável pública <code>VITE_APPS_SCRIPT_URL</code> nas variáveis do repositório e execute novamente o build.</div>}
                 <p className="hint">Cada código pode avaliar vários projetos, mas apenas uma vez cada projeto. O código é um token de participação, não uma conta pessoal.</p>
               </article>
             ) : (
