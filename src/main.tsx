@@ -73,6 +73,13 @@ function App() {
   const urlAvaliacao = selecionado ? linkAppsScript('avaliar', selecionado.id) : null;
   const urlRanking = linkAppsScript('ranking');
 
+  // A rota interna de avaliação é apenas um atalho: encaminha direto ao formulário do Apps Script.
+  useEffect(() => {
+    if (aba === 'avaliar' && selecionado && urlAvaliacao) {
+      window.location.replace(urlAvaliacao);
+    }
+  }, [aba, selecionado?.id, urlAvaliacao]);
+
   function navegar(proxima: Aba, projeto?: Projeto) {
     setAba(proxima);
     setSelecionado(projeto ?? null);
