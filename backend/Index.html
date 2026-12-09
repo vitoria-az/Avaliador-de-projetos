@@ -452,20 +452,24 @@ function atualizarRanking() {
     lista.textContent = '';
     lista.setAttribute('aria-busy', 'false');
     const todos = (resposta.dados || []).filter((p) => p.modalidade === modalidade);
+    // Mostra o Top 3 provisório desde a primeira avaliação; o mínimo é apenas um marco de confiabilidade.
     const itens = todos
-      .filter((p) => p.quantidade >= resposta.minimo && p.media_final !== null && p.media_final !== undefined)
+      .filter((p) => Number(p.quantidade) > 0 && p.media_final !== null && p.media_final !== undefined)
       .sort((a, b) => {
         const diferenca = Number(b.media_final) - Number(a.media_final);
         if (Math.abs(diferenca) > 1e-9) return diferenca;
         return a.titulo.localeCompare(b.titulo, 'pt-BR') || a.id_projeto.localeCompare(b.id_projeto);
       })
       .slice(0, 3);
+    const todosElegiveis = itens.length > 0 && itens.every((p) => Number(p.quantidade) >= Number(resposta.minimo));
     resumo.textContent = itens.length
-      ? 'Top ' + itens.length + ' projetos com maiores médias (mínimo de ' + resposta.minimo + ' avaliações por projeto).'
-      : 'Ainda não há projetos com avaliações suficientes para formar o Top 3.';
+      ? (todosElegiveis
+          ? 'Top ' + itens.length + ' projetos com maiores médias; todos atingiram o mínimo de ' + resposta.minimo + ' avaliações.'
+          : 'Top ' + itens.length + ' provisório por média aritmética. A posição pode mudar; o mínimo de ' + resposta.minimo + ' avaliações ainda não foi atingido por todos.')
+      : 'Ainda não há avaliações registradas nesta modalidade.';
     itens.forEach((p, index) => {
-      const elegivel = true;
-      const notaDisponivel = true;
+      const elegivel = Number(p.quantidade) >= Number(resposta.minimo);
+      const notaDisponivel = p.media_final !== null && p.media_final !== undefined;
       const posicao = index + 1;
       const card = document.createElement('li');
       card.className = 'ranking-item';
