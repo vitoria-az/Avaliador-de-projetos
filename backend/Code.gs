@@ -236,8 +236,9 @@ function submitVote(payload) {
     const notaFinal = calcularNotaAritmetica_(notas);
     const recibo = 'UIA-' + Utilities.getUuid().replace(/-/g, '').slice(0, 16).toUpperCase();
     sheetAvaliacoes.appendRow([requestId, recibo, hash, projetoId, notas[0], notas[1], notas[2], notas[3], notaFinal, new Date(), 'VALIDO']);
-    // Atualiza o cache do ranking com a nova avaliação sem recalcular a planilha inteira.
-    atualizarCacheRankingAposVoto_(projetoId, notas, notaFinal);
+    // Invalida o cache após gravar o voto: o próximo acesso ao ranking
+    // recalcula os dados diretamente da planilha e não reutiliza médias antigas.
+    CacheService.getScriptCache().remove('ranking_publico_media_v2');
     return { ok: true, recibo: recibo, repetido: false, nota_final: notaFinal };
   } finally {
     lock.releaseLock();
