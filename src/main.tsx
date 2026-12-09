@@ -138,7 +138,9 @@ function App() {
                   <dt>Formato</dt><dd>{selecionado.formato || 'Informação não disponibilizada na programação'}</dd>
                   <dt>Local</dt><dd>{selecionado.local || 'Informação não disponibilizada na programação'}</dd>
                 </dl>
-                <button type="button" className="primary" onClick={() => navegar('avaliar', selecionado)}>Avaliar este projeto</button>
+                {urlAvaliacao
+                  ? <a className="primary-link" href={urlAvaliacao} aria-label="Acessar formulário de avaliação deste projeto">Acessar avaliação <span aria-hidden="true">↗</span></a>
+                  : <p className="empty" role="status">O formulário de avaliação ainda não está conectado.</p>}
               </article>
             ) : (
               <>
